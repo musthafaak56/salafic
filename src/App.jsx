@@ -27,6 +27,8 @@ import CenterEducation from './pages/CenterEducation'
 import CenterHifdh from './pages/CenterHifdh'
 import LMTracker from './pages/LMTracker'
 import { Uae, KhutbaReader } from './pages/Uae'
+import { editions } from './lib/khutbaCatalog'
+import KhutbaLive from './pages/KhutbaLive'
 import {
   CenterAdminLayout,
   CenterOverview,
@@ -97,6 +99,8 @@ export default function App() {
               <Route path="/" element={<Home />} />
               <Route path="/lmtracker" element={<LMTracker />} />
               <Route path="/uae" element={<Uae />} />
+              <Route path="/uae/khutba/live" element={<Navigate to={`/uae/khutba/${editions[0].date}/live`} replace />} />
+              <Route path="/uae/khutba/:date/live" element={<KhutbaLive />} />
               <Route path="/uae/khutba/:date?" element={<KhutbaReader />} />
               <Route path="/centers" element={<Centers />} />
               <Route path="/login" element={<Login />} />

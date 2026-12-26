@@ -1,0 +1,596 @@
+{
+  "date": "2026-12-25",
+  "title": "The Scourge of Exploitation",
+  "arabicTitle": "داء الاستغلال",
+  "passages": [
+    {
+      "part": 1,
+      "ar": "الحمد لله الكبير المتعال، أمرنا بالإحسان ونهانا عن سوء الاستغلال، ونشهد أن لا إله إلا الله ذو الجلال والكمال، ونشهد أن سيدنا ونبينا محمدا عبد الله ورسوله المحمود بأجمل الخصال، صلى الله وسلم وبارك عليه وعلى آله وصحبه المشهود لهم بأطيب الخلال، وعلى من تبعهم بإحسان إلى يوم الدين والمآل.",
+      "en": "All praise is due to Allah, the Most-Great, the Most-High. He has commanded us to do good and forbidden us from the evil of exploitation. We bear witness that there is nothing worthy of worship except Allah, the Possessor of majesty and perfection. We bear witness that our master and Prophet Muḥammad is the servant and Messenger of Allah, praised for the most beautiful qualities. May Allah send His peace and blessings upon him, upon his family and Companions, whose noble character is well attested, and upon all who follow them in goodness until the Day of Judgement and the final return.",
+      "sentences": [
+        {
+          "ar": "الحمد لله الكبير المتعال.",
+          "en": "All praise is due to Allah, the Most-Great, the Most-High."
+        },
+        {
+          "ar": "أمرنا بالإحسان ونهانا عن سوء الاستغلال.",
+          "en": "He has commanded us to do good and forbidden us from the evil of exploitation."
+        },
+        {
+          "ar": "ونشهد أن لا إله إلا الله ذو الجلال والكمال.",
+          "en": "We bear witness that there is nothing worthy of worship except Allah, the Possessor of majesty and perfection."
+        },
+        {
+          "ar": "ونشهد أن سيدنا ونبينا محمدا عبد الله ورسوله المحمود بأجمل الخصال.",
+          "en": "We bear witness that our master and Prophet Muḥammad is the servant and Messenger of Allah, praised for the most beautiful qualities."
+        },
+        {
+          "ar": "صلى الله وسلم وبارك عليه وعلى آله وصحبه المشهود لهم بأطيب الخلال، وعلى من تبعهم بإحسان إلى يوم الدين والمآل.",
+          "en": "May Allah send His peace and blessings upon him, upon his family and Companions, whose noble character is well attested, and upon all who follow them in goodness until the Day of Judgement and the final return."
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "ar": "أما بعد: فأوصيكم عباد الله ونفسي بتقوى الله، قال جل في علاه: ﴿ولا تعثوا في الأرض مفسدين﴾ ﴿واتقوا الذي خلقكم والجبلة الأولين﴾.",
+      "en": "To proceed: Servants of Allah, I counsel you and myself to be mindful of Allah. The Exalted says: “Do not go about the earth spreading corruption. And be mindful of the One who created you and the generations before you.” (Sūrat al-Shuʿarāʾ, 26:183–184)",
+      "sentences": [
+        {
+          "ar": "أما بعد: فأوصيكم عباد الله ونفسي بتقوى الله.",
+          "en": "To proceed: Servants of Allah, I counsel you and myself to be mindful of Allah."
+        },
+        {
+          "ar": "قال جل في علاه: ﴿ولا تعثوا في الأرض مفسدين﴾ ﴿واتقوا الذي خلقكم والجبلة الأولين﴾.",
+          "en": "The Exalted says: “Do not go about the earth spreading corruption. And be mindful of the One who created you and the generations before you.” (Sūrat al-Shuʿarāʾ, 26:183–184)"
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "ar": "أيها المؤمنون: أرقام كبيرة، وقضايا مثيرة، تتعدد صورها، وتتنوع أساليبها، وتتفاوت أضرارها، ويجمع كثيرا منها داء عضال؛ ألا وهو داء الاستغلال، الذي يقترب معناه في اللغة من التغلغل والغلول والتخفي؛",
+      "en": "O believers: The figures are staggering and the cases disturbing. They take many forms, employ different methods and cause harm of varying severity. Many of them share a deep-seated scourge, the scourge of exploitation. In Arabic, the word is associated with insinuating oneself, misappropriating what one has been entrusted with and concealing oneself.",
+      "sentences": [
+        {
+          "ar": "أيها المؤمنون: أرقام كبيرة، وقضايا مثيرة.",
+          "en": "O believers: The figures are staggering and the cases disturbing."
+        },
+        {
+          "ar": "تتعدد صورها، وتتنوع أساليبها، وتتفاوت أضرارها.",
+          "en": "They take many forms, employ different methods and cause harm of varying severity."
+        },
+        {
+          "ar": "ويجمع كثيرا منها داء عضال.",
+          "en": "Many of them share a deep-seated scourge, the scourge of exploitation."
+        },
+        {
+          "ar": "ألا وهو داء الاستغلال، الذي يقترب معناه في اللغة من التغلغل والغلول والتخفي.",
+          "en": "In Arabic, the word is associated with insinuating oneself, misappropriating what one has been entrusted with and concealing oneself."
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "ar": "حتى يظهر المستغل غير ما يضمر، فيبدي الأمانة ويخفي الخيانة، ويتظاهر بالحرص على مصالح الناس، وإنما يسعى في تحقيق مآربه، مستغلا حاجتهم أو ضعفهم، أو قلة خبرتهم، أو نفوذه عليهم، متخذا من ثقتهم به سبيلا إلى الاستئثار بثمرة جهودهم، وبخس حقوقهم، وأكل أموالهم، وربنا عز وجل يقول: ﴿ولا تأكلوا أموالكم بينكم بالباطل﴾،",
+      "en": "The exploiter shows one thing and harbours another. He appears trustworthy while concealing betrayal. He pretends to care for people’s interests while pursuing ends of his own. He takes advantage of their need, their weakness, their lack of experience or the influence he holds over them. He uses their trust as a means to keep the fruits of their labour for himself, deprive them of their rights and consume their wealth. Our Lord, Mighty and Majestic, says: “Do not consume one another’s wealth wrongfully.” (Sūrat al-Baqarah, 2:188)",
+      "sentences": [
+        {
+          "ar": "حتى يظهر المستغل غير ما يضمر.",
+          "en": "The exploiter shows one thing and harbours another."
+        },
+        {
+          "ar": "فيبدي الأمانة ويخفي الخيانة.",
+          "en": "He appears trustworthy while concealing betrayal."
+        },
+        {
+          "ar": "ويتظاهر بالحرص على مصالح الناس، وإنما يسعى في تحقيق مآربه.",
+          "en": "He pretends to care for people’s interests while pursuing ends of his own."
+        },
+        {
+          "ar": "مستغلا حاجتهم أو ضعفهم، أو قلة خبرتهم، أو نفوذه عليهم.",
+          "en": "He takes advantage of their need, their weakness, their lack of experience or the influence he holds over them."
+        },
+        {
+          "ar": "متخذا من ثقتهم به سبيلا إلى الاستئثار بثمرة جهودهم، وبخس حقوقهم، وأكل أموالهم.",
+          "en": "He uses their trust as a means to keep the fruits of their labour for himself, deprive them of their rights and consume their wealth."
+        },
+        {
+          "ar": "وربنا عز وجل يقول: ﴿ولا تأكلوا أموالكم بينكم بالباطل﴾.",
+          "en": "Our Lord, Mighty and Majestic, says: “Do not consume one another’s wealth wrongfully.” (Sūrat al-Baqarah, 2:188)"
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "ar": "إنه الاستغلال يا عباد الله، مختلفة أساليبه، متنوعة حيله، ولكن غايته عند المستغل واحدة؛ وهي تحويل حاجات الناس إلى مكاسب، ومحنهم إلى مغانم، وله صور متعددة، من أقبحها: استغلال عواطف الناس تجاه دينهم، وهو حيلة شيطانية، ألم تروا كيف استدرج إبليس أبوينا آدم وحواء؟",
+      "en": "Such is exploitation, servants of Allah. Its methods differ and its tricks vary, but the exploiter has one aim. He turns people’s needs into personal gains and their hardships into spoils. Among its ugliest forms is the exploitation of people’s feelings about their religion. It is a satanic trick. Have you considered how Iblīs lured our two parents, Ādam and Ḥawwāʾ?",
+      "sentences": [
+        {
+          "ar": "إنه الاستغلال يا عباد الله.",
+          "en": "Such is exploitation, servants of Allah."
+        },
+        {
+          "ar": "مختلفة أساليبه، متنوعة حيله، ولكن غايته عند المستغل واحدة.",
+          "en": "Its methods differ and its tricks vary, but the exploiter has one aim."
+        },
+        {
+          "ar": "وهي تحويل حاجات الناس إلى مكاسب، ومحنهم إلى مغانم.",
+          "en": "He turns people’s needs into personal gains and their hardships into spoils."
+        },
+        {
+          "ar": "وله صور متعددة، من أقبحها: استغلال عواطف الناس تجاه دينهم.",
+          "en": "Among its ugliest forms is the exploitation of people’s feelings about their religion."
+        },
+        {
+          "ar": "وهو حيلة شيطانية. ألم تروا كيف استدرج إبليس أبوينا آدم وحواء؟",
+          "en": "It is a satanic trick. Have you considered how Iblīs lured our two parents, Ādam and Ḥawwāʾ?"
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "ar": "﴿وقاسمهما إني لكما لمن الناصحين﴾ ﴿فدلاهما بغرور﴾،",
+      "en": "“He swore to them both, ‘I am surely one of your sincere advisers.’ And so he brought about their fall through deception.” (Sūrat al-Aʿrāf, 7:21–22)",
+      "sentences": [
+        {
+          "ar": "﴿وقاسمهما إني لكما لمن الناصحين﴾ ﴿فدلاهما بغرور﴾.",
+          "en": "“He swore to them both, ‘I am surely one of your sincere advisers.’ And so he brought about their fall through deception.” (Sūrat al-Aʿrāf, 7:21–22)"
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "ar": "نعم، حلف لهما ليخدعهما، ويوقع بهما، وعلى خطاه يسير كل من يستغل إيمان الناس، ويقينهم بأن من يخاف الله لا يخاف منه، فيتستر بثوب التقوى؛ ليروج سلعة، أو يمرر فكرة، أو يستولي على مال،",
+      "en": "Yes, he swore to them in order to deceive and ensnare them. Anyone who exploits people’s faith follows in his footsteps. Such a person takes advantage of their conviction that they have nothing to fear from someone who fears Allah. He cloaks himself in piety to promote a product, pass off an idea or seize someone’s wealth.",
+      "sentences": [
+        {
+          "ar": "نعم، حلف لهما ليخدعهما، ويوقع بهما.",
+          "en": "Yes, he swore to them in order to deceive and ensnare them."
+        },
+        {
+          "ar": "وعلى خطاه يسير كل من يستغل إيمان الناس.",
+          "en": "Anyone who exploits people’s faith follows in his footsteps."
+        },
+        {
+          "ar": "ويقينهم بأن من يخاف الله لا يخاف منه، فيتستر بثوب التقوى.",
+          "en": "Such a person takes advantage of their conviction that they have nothing to fear from someone who fears Allah."
+        },
+        {
+          "ar": "ليروج سلعة، أو يمرر فكرة، أو يستولي على مال.",
+          "en": "He cloaks himself in piety to promote a product, pass off an idea or seize someone’s wealth."
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "ar": "فعن عبد الله بن أبي أوفى رضي الله عنهما: أن رجلا عرض سلعة في السوق، فحلف كاذبا أنه اشتراها بثمن أغلى مما دفع فيها؛ ليستغل ثقة الناس به، ويأكل أموالهم بالباطل، جاعلا من الدين مطية للدنيا!",
+      "en": "ʿAbd Allāh ibn Abī Awfā, may Allah be pleased with them both, related that a man displayed goods in the marketplace and swore falsely that he had bought them for more than had actually been paid for them. (Ṣaḥīḥ al-Bukhārī) He sought to exploit people’s trust and consume their wealth wrongfully, using religion as a means to worldly gain.",
+      "sentences": [
+        {
+          "ar": "فعن عبد الله بن أبي أوفى رضي الله عنهما: أن رجلا عرض سلعة في السوق، فحلف كاذبا أنه اشتراها بثمن أغلى مما دفع فيها.",
+          "en": "ʿAbd Allāh ibn Abī Awfā, may Allah be pleased with them both, related that a man displayed goods in the marketplace and swore falsely that he had bought them for more than had actually been paid for them. (Ṣaḥīḥ al-Bukhārī)"
+        },
+        {
+          "ar": "ليستغل ثقة الناس به، ويأكل أموالهم بالباطل، جاعلا من الدين مطية للدنيا!",
+          "en": "He sought to exploit people’s trust and consume their wealth wrongfully, using religion as a means to worldly gain."
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "ar": "فنزل قوله تعالى: ﴿إن الذين يشترون بعهد الله وأيمانهم ثمنا قليلا أولئك لا خلاق لهم في الآخرة ولا يكلمهم الله ولا ينظر إليهم يوم القيامة ولا يزكيهم ولهم عذاب أليم﴾،",
+      "en": "Then Allah Most High revealed: “Those who trade Allah’s covenant and their oaths for a small price will have no share in the Hereafter. Allah will neither speak to them nor look upon them on the Day of Resurrection, nor will He purify them. They will have a painful punishment.” (Sūrat Āl ʿImrān, 3:77)",
+      "sentences": [
+        {
+          "ar": "فنزل قوله تعالى: ﴿إن الذين يشترون بعهد الله وأيمانهم ثمنا قليلا أولئك لا خلاق لهم في الآخرة ولا يكلمهم الله ولا ينظر إليهم يوم القيامة ولا يزكيهم ولهم عذاب أليم﴾.",
+          "en": "Then Allah Most High revealed: “Those who trade Allah’s covenant and their oaths for a small price will have no share in the Hereafter. Allah will neither speak to them nor look upon them on the Day of Resurrection, nor will He purify them. They will have a painful punishment.” (Sūrat Āl ʿImrān, 3:77)"
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "ar": "فيا لها من صفقة خاسرة! أن يكسب متاع الدنيا ويخسر الآخرة، ومن صور الاستغلال المذموم: أن يستغل المرء براءة طفل فيتكسب به، أو ضعف كبير فيستولي على ماله، أو ولايته على يتيم فيسلبه حقوقه، ويأكل أمواله، ويتركه يكابد مرارة اليتم، وقسوة الحرمان، وذل الحاجة، غير مكترث بوعيد ربه عز وجل إذ يقول:",
+      "en": "What a losing bargain it is to gain the goods of this world and lose the Hereafter! Among the blameworthy forms of exploitation is for someone to profit from a child’s innocence, take advantage of an elderly person’s weakness to seize their wealth, or abuse his guardianship of an orphan by stripping the orphan of their rights and consuming their property. He leaves the orphan to endure the bitterness of losing their parents, the harshness of deprivation and the humiliation of need, heedless of the warning of his Lord, Mighty and Majestic, who says:",
+      "sentences": [
+        {
+          "ar": "فيا لها من صفقة خاسرة! أن يكسب متاع الدنيا ويخسر الآخرة.",
+          "en": "What a losing bargain it is to gain the goods of this world and lose the Hereafter!"
+        },
+        {
+          "ar": "ومن صور الاستغلال المذموم: أن يستغل المرء براءة طفل فيتكسب به، أو ضعف كبير فيستولي على ماله، أو ولايته على يتيم فيسلبه حقوقه، ويأكل أمواله.",
+          "en": "Among the blameworthy forms of exploitation is for someone to profit from a child’s innocence, take advantage of an elderly person’s weakness to seize their wealth, or abuse his guardianship of an orphan by stripping the orphan of their rights and consuming their property."
+        },
+        {
+          "ar": "ويتركه يكابد مرارة اليتم، وقسوة الحرمان، وذل الحاجة، غير مكترث بوعيد ربه عز وجل إذ يقول:",
+          "en": "He leaves the orphan to endure the bitterness of losing their parents, the harshness of deprivation and the humiliation of need, heedless of the warning of his Lord, Mighty and Majestic, who says:"
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "ar": "﴿إن الذين يأكلون أموال اليتامى ظلما إنما يأكلون في بطونهم نارا وسيصلون سعيرا﴾.",
+      "en": "“Those who wrongfully consume the wealth of orphans are only swallowing fire into their bellies, and they will burn in a blazing fire.” (Sūrat al-Nisāʾ, 4:10)",
+      "sentences": [
+        {
+          "ar": "﴿إن الذين يأكلون أموال اليتامى ظلما إنما يأكلون في بطونهم نارا وسيصلون سعيرا﴾.",
+          "en": "“Those who wrongfully consume the wealth of orphans are only swallowing fire into their bellies, and they will burn in a blazing fire.” (Sūrat al-Nisāʾ, 4:10)"
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "ar": "ومن صوره: الاستغلال الرقمي، باستعمال أدواته من أجل اقتحام خصوصيات الناس، وتهديدهم وترويعهم، ونبينا ﷺ يقول: «من تتبع عورة أخيه تتبع الله عورته، ومن تتبع الله عورته يفضحه في جوف بيته»،",
+      "en": "Another form is digital exploitation, in which people use digital tools to invade others’ privacy, threaten them and strike terror into them. Our Prophet ﷺ says: “Whoever pries into his brother’s private faults, Allah will pursue his own faults. And whoever has his faults pursued by Allah will be exposed in the privacy of his own home.” (Sunan Abī Dāwūd)",
+      "sentences": [
+        {
+          "ar": "ومن صوره: الاستغلال الرقمي، باستعمال أدواته من أجل اقتحام خصوصيات الناس، وتهديدهم وترويعهم.",
+          "en": "Another form is digital exploitation, in which people use digital tools to invade others’ privacy, threaten them and strike terror into them."
+        },
+        {
+          "ar": "ونبينا ﷺ يقول: «من تتبع عورة أخيه تتبع الله عورته.",
+          "en": "Our Prophet ﷺ says: “Whoever pries into his brother’s private faults, Allah will pursue his own faults."
+        },
+        {
+          "ar": "ومن تتبع الله عورته يفضحه في جوف بيته».",
+          "en": "And whoever has his faults pursued by Allah will be exposed in the privacy of his own home.” (Sunan Abī Dāwūd)"
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "ar": "وما ظنكم بمن يستغل وظيفته، ويستبيح موارد وطنه التي اؤتمن عليها، أو يستغل أوقات عمله؛ لتحقيق مصالحه الشخصية، أو يسخر منصبه وعلاقاته؛ لنيل ما لا يستحقه، ﴿ألم يعلم بأن الله يرى﴾؟",
+      "en": "What do you think of someone who exploits his job and freely uses the resources of his country entrusted to him, or uses his working hours, to pursue his private interests? Or someone who uses his position and connections to obtain what he has no right to? “Does he not know that Allah sees?” (Sūrat al-ʿAlaq, 96:14)",
+      "sentences": [
+        {
+          "ar": "وما ظنكم بمن يستغل وظيفته، ويستبيح موارد وطنه التي اؤتمن عليها، أو يستغل أوقات عمله؛ لتحقيق مصالحه الشخصية.",
+          "en": "What do you think of someone who exploits his job and freely uses the resources of his country entrusted to him, or uses his working hours, to pursue his private interests?"
+        },
+        {
+          "ar": "أو يسخر منصبه وعلاقاته؛ لنيل ما لا يستحقه.",
+          "en": "Or someone who uses his position and connections to obtain what he has no right to?"
+        },
+        {
+          "ar": "﴿ألم يعلم بأن الله يرى﴾؟",
+          "en": "“Does he not know that Allah sees?” (Sūrat al-ʿAlaq, 96:14)"
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "ar": "وأشنع من ذلك صنيع من يستغلون حاجة الناس وفقرهم؛ فيتاجرون بأجسادهم، ويمتهنون كرامتهم، ﴿ألم يعلموا أن الله يعلم سرهم ونجواهم﴾.",
+      "en": "More abhorrent still is the conduct of those who exploit people’s need and poverty, trafficking in their bodies and degrading their dignity. “Do they not know that Allah knows their secrets and their private conversations?” (Sūrat al-Tawbah, 9:78)",
+      "sentences": [
+        {
+          "ar": "وأشنع من ذلك صنيع من يستغلون حاجة الناس وفقرهم؛ فيتاجرون بأجسادهم، ويمتهنون كرامتهم.",
+          "en": "More abhorrent still is the conduct of those who exploit people’s need and poverty, trafficking in their bodies and degrading their dignity."
+        },
+        {
+          "ar": "﴿ألم يعلموا أن الله يعلم سرهم ونجواهم﴾.",
+          "en": "“Do they not know that Allah knows their secrets and their private conversations?” (Sūrat al-Tawbah, 9:78)"
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "ar": "عباد الله: احذروا أن يتخذ المحتالون من رحمتكم بالمحتاجين سبيلا إلى أموالكم؛ فقد يصل إلى أحدكم تقرير طبي مزور، أو مقطع مصور؛ لطفل يرتجف من البرد، أو أم تفتش عن ولدها، وفي آخر المقطع رقم حساب بنكي، ودعوة إلى إرسال الزكوات والصدقات، وقد يتخفى الاستغلال وراء خطاب ديني مؤثر، أو نداء إنساني يستعطف القلوب لجمع الأموال لجهات خارج الدولة.",
+      "en": "Servants of Allah: Beware of fraudsters who use your compassion for those in need as a way to get at your money. One of you may receive a forged medical report or a video of a child shivering in the cold or a mother searching for her son. At the end of the video there is a bank account number and an appeal to send zakāh and voluntary charity. Exploitation may hide behind a moving religious message or a humanitarian appeal that stirs people’s hearts to raise money for organisations outside the country.",
+      "sentences": [
+        {
+          "ar": "عباد الله: احذروا أن يتخذ المحتالون من رحمتكم بالمحتاجين سبيلا إلى أموالكم.",
+          "en": "Servants of Allah: Beware of fraudsters who use your compassion for those in need as a way to get at your money."
+        },
+        {
+          "ar": "فقد يصل إلى أحدكم تقرير طبي مزور، أو مقطع مصور؛ لطفل يرتجف من البرد، أو أم تفتش عن ولدها.",
+          "en": "One of you may receive a forged medical report or a video of a child shivering in the cold or a mother searching for her son."
+        },
+        {
+          "ar": "وفي آخر المقطع رقم حساب بنكي، ودعوة إلى إرسال الزكوات والصدقات.",
+          "en": "At the end of the video there is a bank account number and an appeal to send zakāh and voluntary charity."
+        },
+        {
+          "ar": "وقد يتخفى الاستغلال وراء خطاب ديني مؤثر، أو نداء إنساني يستعطف القلوب لجمع الأموال لجهات خارج الدولة.",
+          "en": "Exploitation may hide behind a moving religious message or a humanitarian appeal that stirs people’s hearts to raise money for organisations outside the country."
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "ar": "فتفطنوا وتثقفوا، ولا تجعلوا من طيبة نفوسكم مدخلا للمحتالين، فإن الاستغلال قد يبدأ بصورة، وينتهي بتوريطكم في دهاليز محظورة، أترضون أن تقع أموالكم في أيدي متطرفين، يسفكون الدماء ويروعون الآمنين، أو تؤول إلى مروجي المخدرات، ينشرون بها سمومهم في المجتمعات؟",
+      "en": "Be alert and inform yourselves. Do not let fraudsters use your kindness as a way in. Exploitation can begin with an image and end by entangling you in unlawful dealings. Your money may fall into the hands of extremists who shed blood and terrorise people living in safety. It may end up with drug traffickers who use it to spread their poison through communities.",
+      "sentences": [
+        {
+          "ar": "فتفطنوا وتثقفوا. ولا تجعلوا من طيبة نفوسكم مدخلا للمحتالين.",
+          "en": "Be alert and inform yourselves. Do not let fraudsters use your kindness as a way in."
+        },
+        {
+          "ar": "فإن الاستغلال قد يبدأ بصورة، وينتهي بتوريطكم في دهاليز محظورة.",
+          "en": "Exploitation can begin with an image and end by entangling you in unlawful dealings."
+        },
+        {
+          "ar": "أترضون أن تقع أموالكم في أيدي متطرفين، يسفكون الدماء ويروعون الآمنين.",
+          "en": "Your money may fall into the hands of extremists who shed blood and terrorise people living in safety."
+        },
+        {
+          "ar": "أو تؤول إلى مروجي المخدرات، ينشرون بها سمومهم في المجتمعات؟",
+          "en": "It may end up with drug traffickers who use it to spread their poison through communities."
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "ar": "وربنا عز وجل يقول: ﴿وتعاونوا على البر والتقوى ولا تعاونوا على الإثم والعدوان﴾، فصونوا عطاءكم عن كل يد أثيمة، وأبقوا له غايته الكريمة،",
+      "en": "Our Lord, Mighty and Majestic, says: “Cooperate in righteousness and mindfulness of Allah, and do not cooperate in sin and aggression.” (Sūrat al-Māʾidah, 5:2) Keep your giving out of the hands of wrongdoers and preserve the noble purpose for which you give.",
+      "sentences": [
+        {
+          "ar": "وربنا عز وجل يقول: ﴿وتعاونوا على البر والتقوى ولا تعاونوا على الإثم والعدوان﴾.",
+          "en": "Our Lord, Mighty and Majestic, says: “Cooperate in righteousness and mindfulness of Allah, and do not cooperate in sin and aggression.” (Sūrat al-Māʾidah, 5:2)"
+        },
+        {
+          "ar": "فصونوا عطاءكم عن كل يد أثيمة، وأبقوا له غايته الكريمة.",
+          "en": "Keep your giving out of the hands of wrongdoers and preserve the noble purpose for which you give."
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "ar": "واعملوا بقول ربكم سبحانه: ﴿يا أيها الذين آمنوا أطيعوا الله وأطيعوا الرسول وأولي الأمر منكم﴾.",
+      "en": "Act upon the words of your Lord: “O you who believe, obey Allah, obey the Messenger and those in authority among you.” (Sūrat al-Nisāʾ, 4:59)",
+      "sentences": [
+        {
+          "ar": "واعملوا بقول ربكم سبحانه: ﴿يا أيها الذين آمنوا أطيعوا الله وأطيعوا الرسول وأولي الأمر منكم﴾.",
+          "en": "Act upon the words of your Lord: “O you who believe, obey Allah, obey the Messenger and those in authority among you.” (Sūrat al-Nisāʾ, 4:59)"
+        }
+      ]
+    },
+    {
+      "part": 1,
+      "ar": "أقول قولي هذا وأستغفر الله لي ولكم فاستغفروه.",
+      "en": "I say these words of mine and ask Allah to forgive me and you. So ask Him for forgiveness.",
+      "sentences": [
+        {
+          "ar": "أقول قولي هذا وأستغفر الله لي ولكم فاستغفروه.",
+          "en": "I say these words of mine and ask Allah to forgive me and you. So ask Him for forgiveness."
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "ar": "الحمد لله وحده، والصلاة والسلام على من لا نبي بعده.",
+      "en": "All praise is due to Allah alone. May peace and blessings be upon him after whom there is no prophet.",
+      "sentences": [
+        {
+          "ar": "الحمد لله وحده. والصلاة والسلام على من لا نبي بعده.",
+          "en": "All praise is due to Allah alone. May peace and blessings be upon him after whom there is no prophet."
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "ar": "أما بعد: فيا أهل الجود والإحسان: إن مالكم أمانة، وكل واحد منكم سيسأل عنه يوم القيامة: «من أين اكتسبه؟ وفيم أنفقه؟».",
+      "en": "To proceed. O people of generosity and goodness, your wealth is a trust. On the Day of Resurrection, you will be asked about it: “How did he earn it, and on what did he spend it?” (Jāmiʿ al-Tirmidhī)",
+      "sentences": [
+        {
+          "ar": "أما بعد: فيا أهل الجود والإحسان: إن مالكم أمانة.",
+          "en": "To proceed. O people of generosity and goodness, your wealth is a trust."
+        },
+        {
+          "ar": "وكل واحد منكم سيسأل عنه يوم القيامة: «من أين اكتسبه؟ وفيم أنفقه؟».",
+          "en": "On the Day of Resurrection, you will be asked about it: “How did he earn it, and on what did he spend it?” (Jāmiʿ al-Tirmidhī)"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "ar": "والمؤمن كريم فطن؛ يبذل بكرمه من ماله، ويضعه بفطنته في مكانه؛ ليكون ممن قال الله تعالى فيهم: ﴿ينفقون أموالهم ابتغاء مرضات الله وتثبيتا من أنفسهم﴾، قال العلماء: «يتثبتون أين يضعون أموالهم»،",
+      "en": "The believer is generous and discerning. In generosity, he gives from his wealth, and with discernment, he puts it where it belongs, so that he may be among those of whom Allah Most High says: “They spend their wealth seeking Allah’s pleasure and out of firmness of conviction within themselves.” (Sūrat al-Baqarah, 2:265) The scholars said, “They carefully ascertain where to place their wealth.” (Tafsīr al-Ṭabarī, 5:532.)",
+      "sentences": [
+        {
+          "ar": "والمؤمن كريم فطن. يبذل بكرمه من ماله، ويضعه بفطنته في مكانه؛ ليكون ممن قال الله تعالى فيهم: ﴿ينفقون أموالهم ابتغاء مرضات الله وتثبيتا من أنفسهم﴾.",
+          "en": "The believer is generous and discerning. In generosity, he gives from his wealth, and with discernment, he puts it where it belongs, so that he may be among those of whom Allah Most High says: “They spend their wealth seeking Allah’s pleasure and out of firmness of conviction within themselves.” (Sūrat al-Baqarah, 2:265)"
+        },
+        {
+          "ar": "قال العلماء: «يتثبتون أين يضعون أموالهم».",
+          "en": "The scholars said, “They carefully ascertain where to place their wealth.” (Tafsīr al-Ṭabarī, 5:532.)"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "ar": "ومن عناية شرعنا الحنيف بوصول الصدقات إلى مستحقيها؛ أن حدد للزكاة مصارفها، وأقام لها نظاما يضبط جمعها وتوزيعها، فقال الله تعالى لنبيه ﷺ: ﴿خذ من أموالهم صدقة تطهرهم وتزكيهم بها﴾،",
+      "en": "Our upright Sacred Law takes care that charity reaches those entitled to it. It specifies the categories of zakāh recipients and establishes a system to regulate its collection and distribution. Allah Most High said to His Prophet ﷺ: “Take charity from their wealth, by which you cleanse and purify them.” (Sūrat al-Tawbah, 9:103)",
+      "sentences": [
+        {
+          "ar": "ومن عناية شرعنا الحنيف بوصول الصدقات إلى مستحقيها.",
+          "en": "Our upright Sacred Law takes care that charity reaches those entitled to it."
+        },
+        {
+          "ar": "أن حدد للزكاة مصارفها، وأقام لها نظاما يضبط جمعها وتوزيعها.",
+          "en": "It specifies the categories of zakāh recipients and establishes a system to regulate its collection and distribution."
+        },
+        {
+          "ar": "فقال الله تعالى لنبيه ﷺ: ﴿خذ من أموالهم صدقة تطهرهم وتزكيهم بها﴾.",
+          "en": "Allah Most High said to His Prophet ﷺ: “Take charity from their wealth, by which you cleanse and purify them.” (Sūrat al-Tawbah, 9:103)"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "ar": "فإياكم والتهاون في أدائها، أو التفريط في تحري مستحقيها، وقد هيأت قيادتنا الحكيمة لجمع الزكوات والتبرعات وتوزيعها جهات رسمية معتمدة، وسنت لذلك قوانين منظمة، تصون الأموال من استغلالها، وتضمن صرفها في وجوهها، ومتابعة آثارها داخل الدولة وخارجها؛ حفظا لأموال المحسنين، وصيانة لحقوق المستحقين،",
+      "en": "Beware of being negligent in paying zakāh or careless in verifying who is entitled to receive it. Our wise leadership has designated officially approved bodies to collect and distribute zakāh and other donations. It has enacted laws to regulate this work, protect these funds from exploitation, ensure that they are spent as intended and follow up on their impact within the country and abroad. This safeguards the wealth of donors and protects the rights of those entitled to receive it. (See Emirates News Agency, WAM, “UAE Government Adopts a Federal Decree-Law Amending Certain Provisions of the Federal Law Regulating Donations,” 13 December 2026.)",
+      "sentences": [
+        {
+          "ar": "فإياكم والتهاون في أدائها، أو التفريط في تحري مستحقيها.",
+          "en": "Beware of being negligent in paying zakāh or careless in verifying who is entitled to receive it."
+        },
+        {
+          "ar": "وقد هيأت قيادتنا الحكيمة لجمع الزكوات والتبرعات وتوزيعها جهات رسمية معتمدة.",
+          "en": "Our wise leadership has designated officially approved bodies to collect and distribute zakāh and other donations."
+        },
+        {
+          "ar": "وسنت لذلك قوانين منظمة، تصون الأموال من استغلالها، وتضمن صرفها في وجوهها، ومتابعة آثارها داخل الدولة وخارجها.",
+          "en": "It has enacted laws to regulate this work, protect these funds from exploitation, ensure that they are spent as intended and follow up on their impact within the country and abroad."
+        },
+        {
+          "ar": "حفظا لأموال المحسنين، وصيانة لحقوق المستحقين.",
+          "en": "This safeguards the wealth of donors and protects the rights of those entitled to receive it. (See Emirates News Agency, WAM, “UAE Government Adopts a Federal Decree-Law Amending Certain Provisions of the Federal Law Regulating Donations,” 13 December 2026.)"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "ar": "وقد نص القانون على أنه: «يحظر على الشخص الطبيعي جمع التبرعات»، فمن جمعها من تلقاء نفسه، أو دعا إليها أو روج لها عبر وسائل التواصل دون ترخيص، فقد خالف القانون، وعرض نفسه للمساءلة.",
+      "en": "The law states that “a natural person is prohibited from collecting donations.” (UAE Federal Law No. 3 of 2021 Regulating Donations, Article 6(1).) Anyone who independently collects donations, solicits them or promotes them through social media without authorisation violates the law and exposes themselves to legal accountability. (UAE Federal Law No. 3 of 2021 Regulating Donations, Articles 6 and 36(2), and Federal Decree-Law No. 34 of 2021 on Combating Rumours and Cybercrime, Article 46.)",
+      "sentences": [
+        {
+          "ar": "وقد نص القانون على أنه: «يحظر على الشخص الطبيعي جمع التبرعات».",
+          "en": "The law states that “a natural person is prohibited from collecting donations.” (UAE Federal Law No. 3 of 2021 Regulating Donations, Article 6(1).)"
+        },
+        {
+          "ar": "فمن جمعها من تلقاء نفسه، أو دعا إليها أو روج لها عبر وسائل التواصل دون ترخيص، فقد خالف القانون، وعرض نفسه للمساءلة.",
+          "en": "Anyone who independently collects donations, solicits them or promotes them through social media without authorisation violates the law and exposes themselves to legal accountability. (UAE Federal Law No. 3 of 2021 Regulating Donations, Articles 6 and 36(2), and Federal Decree-Law No. 34 of 2021 on Combating Rumours and Cybercrime, Article 46.)"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "ar": "أفيرضى أحدنا أن يكون بابا للخداع، أو سببا للمخالفة والضياع؟",
+      "en": "Would any of us be content to open the door to deception or become a cause of wrongdoing and loss?",
+      "sentences": [
+        {
+          "ar": "أفيرضى أحدنا أن يكون بابا للخداع، أو سببا للمخالفة والضياع؟",
+          "en": "Would any of us be content to open the door to deception or become a cause of wrongdoing and loss?"
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "ar": "فاجعلوا عباد الله الجهات المعتمدة وجهة تبرعاتكم، ومصرف زكواتكم وصدقاتكم، وحصنوا أسركم وأولادكم من الاستغلال بكافة صوره؛ الديني والمالي والرقمي والوظيفي والإنساني والأسري وغيرها.",
+      "en": "Servants of Allah, give your donations, zakāh and voluntary charity through approved bodies. Protect your families and children from exploitation in all its forms, whether it involves religion, money, digital platforms, the workplace, humanitarian causes, family relationships or anything else.",
+      "sentences": [
+        {
+          "ar": "فاجعلوا عباد الله الجهات المعتمدة وجهة تبرعاتكم.",
+          "en": "Servants of Allah, give your donations, zakāh and voluntary charity through approved bodies."
+        },
+        {
+          "ar": "ومصرف زكواتكم وصدقاتكم، وحصنوا أسركم وأولادكم من الاستغلال بكافة صوره؛ الديني والمالي والرقمي والوظيفي والإنساني والأسري وغيرها.",
+          "en": "Protect your families and children from exploitation in all its forms, whether it involves religion, money, digital platforms, the workplace, humanitarian causes, family relationships or anything else."
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "ar": "هذا وصل اللهم وسلم وبارك على سيدنا ونبينا محمد، وعلى آله وصحبه أجمعين، وارض اللهم عن أبي بكر وعمر وعثمان وعلي، وعن سائر الصحابة الأكرمين.",
+      "en": "O Allah, send Your peace and blessings upon our master and Prophet Muḥammad, upon his family and all his Companions. O Allah, be pleased with Abū Bakr, ʿUmar, ʿUthmān and ʿAlī, and with all the noble Companions.",
+      "sentences": [
+        {
+          "ar": "هذا وصل اللهم وسلم وبارك على سيدنا ونبينا محمد، وعلى آله وصحبه أجمعين.",
+          "en": "O Allah, send Your peace and blessings upon our master and Prophet Muḥammad, upon his family and all his Companions."
+        },
+        {
+          "ar": "وارض اللهم عن أبي بكر وعمر وعثمان وعلي، وعن سائر الصحابة الأكرمين.",
+          "en": "O Allah, be pleased with Abū Bakr, ʿUmar, ʿUthmān and ʿAlī, and with all the noble Companions."
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "ar": "اللهم ارزقنا قلوبا رحيمة، وبصائر حكيمة، ووفقنا لصالح الأعمال، واحفظنا من الخداع والاستغلال.",
+      "en": "O Allah, grant us compassionate hearts and wise discernment. Grant us success in doing righteous deeds, and protect us from deception and exploitation.",
+      "sentences": [
+        {
+          "ar": "اللهم ارزقنا قلوبا رحيمة، وبصائر حكيمة.",
+          "en": "O Allah, grant us compassionate hearts and wise discernment."
+        },
+        {
+          "ar": "ووفقنا لصالح الأعمال، واحفظنا من الخداع والاستغلال.",
+          "en": "Grant us success in doing righteous deeds, and protect us from deception and exploitation."
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "ar": "اللهم أدم على دولة الإمارات عزها ونصرها، واستقرارها وازدهارها، وخيرها ورخاءها.",
+      "en": "O Allah, preserve for the United Arab Emirates its honour and victory, its stability and prosperity, its goodness and abundance.",
+      "sentences": [
+        {
+          "ar": "اللهم أدم على دولة الإمارات عزها ونصرها، واستقرارها وازدهارها، وخيرها ورخاءها.",
+          "en": "O Allah, preserve for the United Arab Emirates its honour and victory, its stability and prosperity, its goodness and abundance."
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "ar": "اللهم احفظ الشيخ محمد بن زايد رئيس الدولة بحفظك، وكن له عونا وسندا، وبارك في عمره وعمله، اللهم وفقه ونوابه وإخوانه حكام الإمارات، وولي عهده الأمين؛ لما تحبه وترضاه.",
+      "en": "O Allah, protect Sheikh Muḥammad bin Zāyid, the President of the UAE, with Your protection. Be his help and support, and bless his life and work. O Allah, guide him, his deputies, his brothers the Rulers of the Emirates and his trusted Crown Prince to what You love and are pleased with.",
+      "sentences": [
+        {
+          "ar": "اللهم احفظ الشيخ محمد بن زايد رئيس الدولة بحفظك.",
+          "en": "O Allah, protect Sheikh Muḥammad bin Zāyid, the President of the UAE, with Your protection."
+        },
+        {
+          "ar": "وكن له عونا وسندا، وبارك في عمره وعمله.",
+          "en": "Be his help and support, and bless his life and work."
+        },
+        {
+          "ar": "اللهم وفقه ونوابه وإخوانه حكام الإمارات، وولي عهده الأمين؛ لما تحبه وترضاه.",
+          "en": "O Allah, guide him, his deputies, his brothers the Rulers of the Emirates and his trusted Crown Prince to what You love and are pleased with."
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "ar": "اللهم ارحم الشيخ زايد، والشيخ راشد، وشيوخ الإمارات الذين انتقلوا إلى رحمتك، وأدخلهم بفضلك فسيح جناتك، واشمل شهداء الوطن برحمتك وغفرانك.",
+      "en": "O Allah, have mercy on Sheikh Zāyid, Sheikh Rāshid and the Sheikhs of the Emirates who have passed into Your mercy. By Your grace, admit them to Your spacious gardens, and embrace the martyrs of the nation with Your mercy and forgiveness.",
+      "sentences": [
+        {
+          "ar": "اللهم ارحم الشيخ زايد، والشيخ راشد، وشيوخ الإمارات الذين انتقلوا إلى رحمتك.",
+          "en": "O Allah, have mercy on Sheikh Zāyid, Sheikh Rāshid and the Sheikhs of the Emirates who have passed into Your mercy."
+        },
+        {
+          "ar": "وأدخلهم بفضلك فسيح جناتك، واشمل شهداء الوطن برحمتك وغفرانك.",
+          "en": "By Your grace, admit them to Your spacious gardens, and embrace the martyrs of the nation with Your mercy and forgiveness."
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "ar": "اللهم ارحم المسلمين والمسلمات: الأحياء منهم والأموات.",
+      "en": "O Allah, have mercy on Muslim men and women, the living and the departed.",
+      "sentences": [
+        {
+          "ar": "اللهم ارحم المسلمين والمسلمات: الأحياء منهم والأموات.",
+          "en": "O Allah, have mercy on Muslim men and women, the living and the departed."
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "ar": "اللهم اسقنا الغيث ولا تجعلنا من القانطين، اللهم أغثنا، اللهم أغثنا، اللهم أغثنا.",
+      "en": "O Allah, send us life-giving rain and do not let us be among those who despair. O Allah, send us rain. O Allah, send us rain. O Allah, send us rain.",
+      "sentences": [
+        {
+          "ar": "اللهم اسقنا الغيث ولا تجعلنا من القانطين.",
+          "en": "O Allah, send us life-giving rain and do not let us be among those who despair."
+        },
+        {
+          "ar": "اللهم أغثنا. اللهم أغثنا. اللهم أغثنا.",
+          "en": "O Allah, send us rain. O Allah, send us rain. O Allah, send us rain."
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "ar": "عباد الله: اذكروا الله العظيم الجليل يذكركم، واشكروه على نعمه يزدكم. وأقم الصلاة.",
+      "en": "Servants of Allah, remember Allah, the Magnificent, the Majestic, and He will remember you. Thank Him for His blessings, and He will give you more. And establish the prayer.",
+      "sentences": [
+        {
+          "ar": "عباد الله: اذكروا الله العظيم الجليل يذكركم.",
+          "en": "Servants of Allah, remember Allah, the Magnificent, the Majestic, and He will remember you."
+        },
+        {
+          "ar": "واشكروه على نعمه يزدكم. وأقم الصلاة.",
+          "en": "Thank Him for His blessings, and He will give you more. And establish the prayer."
+        }
+      ]
+    }
+  ]
+}
