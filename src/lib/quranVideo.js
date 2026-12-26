@@ -138,7 +138,9 @@ export function buildLayouts(slides, fontFamily, mlFontFamily) {
     const units = s.words?.ar?.map((text, i) => ({ text, i }))
     return units && units.length ? fitArabicWords(scratch, units, fontFamily, width) : null
   })
-  const constSize = Math.min(...fits.filter(Boolean).map((fit) => fit.size))
+  const validFits = fits.filter(Boolean)
+  if (!validFits.length) return slides.map(() => null)
+  const constSize = Math.min(...validFits.map((fit) => fit.size))
   const leading = Math.round(constSize * 1.8)
   const maxMl = Math.max(20, Math.round(constSize * 1.2))
   const mlSizes = slides.map((s, i) => {
@@ -165,7 +167,7 @@ export function buildLayouts(slides, fontFamily, mlFontFamily) {
   })
   const valid = mlSizes.filter((v) => typeof v === 'number')
   const mlSize = valid.length ? Math.min(...valid) : maxMl
-  return slides.map((s, i) => {
+  return slides.map((s) => {
     const units = s.words?.ar?.map((text, i) => ({ text, i }))
     if (!units || !units.length) return null
     return { lines: wrapArabicAt(scratch, units, constSize, width, fontFamily), size: constSize, leading, mlSize }

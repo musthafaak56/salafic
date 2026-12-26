@@ -23,6 +23,14 @@
   ayah offset inside a surah audio file is known, `ayahStartMs`/`ayahEndMs`
   give the absolute window so the surah-mode player and video renderer can
   seek and slice the whole-surah file.
+- `timings-Idrees.json` — Word-level timings for the Idrees Abkar
+  complete-surah recording (MP3Quran reciter 12, Hafs an Asim, murattal,
+  `https://cdn.mp3quran.net/audio/idrees-abkar/r1/`). Generated from MP3Quran's
+  v4 word and ayah timing API with `node scripts/import-idrees-timings.mjs`.
+  MP3Quran has no accepted alignment for surah 33, so it is aligned locally
+  with stable-ts/faster-whisper (`scripts/align-idrees-33.py` writes
+  `scripts/idrees-33-timings.json`) and merged by the importer. Windows are
+  contiguous within each surah and word segments are relative to the window.
 - `ml-words.json` — Malayalam word-by-word glosses (Amani Thafseer),
   sourced via the quranwbw word-by-word dataset
   (https://quranwbw.com, translations/12.json).

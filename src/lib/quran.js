@@ -4,6 +4,7 @@ export const RECITERS = [
   { id: 'Shuraym', label: 'Sa‘ud ash-Shuraym' },
   { id: 'Shatri', label: 'Abu Bakr ash-Shatri' },
   { id: 'Dukhain', label: 'Haitham Al-Dukhain' },
+  { id: 'Idrees', label: 'Idrees Abkar' },
   { id: 'Rayan', label: 'Rayan Al Mohaisiny (Juz 25–30)' },
 ]
 
@@ -11,7 +12,7 @@ export const RECITERS = [
 // per ayah (like the other four). Playback seeks within the surah file using
 // the ayah windows stored in the timing data.
 export function surahMode(reciter) {
-  return reciter === 'Dukhain' || reciter === 'Rayan'
+  return reciter === 'Dukhain' || reciter === 'Rayan' || reciter === 'Idrees'
 }
 
 export function rangeTiming(reciter) {
@@ -215,6 +216,9 @@ export function ayahUrl(reciter, surah, ayah) {
 const DUKHAIN_BASE = 'https://server16.mp3quran.net/h_dukhain/Rewayat-Hafs-A-n-Assem'
 
 export function surahAudioUrl(reciter, surah) {
+  if (reciter === 'Idrees') {
+    return `https://cdn.mp3quran.net/audio/idrees-abkar/r1/${String(surah).padStart(3, '0')}.mp3`
+  }
   if (reciter === 'Rayan' && Number(surah) === 67) return '/data/rayan-al-mulk.mp3'
   if (reciter === 'Rayan' && surah >= 41 && surah <= 114) {
     return `https://media.way2quran.com/rayyan-al-muhaisani/hafs-an-asim/${Number(surah)}.mp3`
