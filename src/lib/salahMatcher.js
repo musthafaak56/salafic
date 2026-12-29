@@ -9,6 +9,7 @@
 
 const MARKS = /[\p{M}\u0640\u06D6-\u06ED]/gu
 const ARABIC_LETTERS = /[\u0621-\u063a\u0641-\u064a]+/g
+const ARABIC_PREFIXES = new Set(['و', 'ف', 'ب', 'ل', 'ك'])
 const LATIN_WORDS = /[a-z0-9]+/g
 const ENGLISH_ALIASES = new Map([['oh', 'o']])
 const FILLERS = new Set(['uh', 'um', 'erm', 'hmm', 'mm', 'ah', 'aah', 'ام', 'اه', 'هم', 'امم'])
@@ -49,10 +50,30 @@ export function tokenKey(raw, lang) {
   return lang === 'ar' ? arabicKey(raw) : englishKey(raw)
 }
 
+// Speech recognition often writes an attached Arabic conjunction or preposition
+// as a separate token ("و بين" instead of "وبين"). Fold those standalone
+// prefixes back into the following word so either spelling compares equally.
+function mergeArabicPrefixes(keys) {
+  const merged = []
+  for (let index = 0; index < keys.length; index++) {
+    const key = keys[index]
+    if (ARABIC_PREFIXES.has(key)) {
+      if (index + 1 < keys.length) {
+        keys[index + 1] = key + keys[index + 1]
+      }
+      continue
+    }
+    merged.push(key)
+  }
+  return merged
+}
+
 // Extracts comparison words from any speech transcript. Unlike tokenize(),
 // this does not preserve display punctuation or spacing.
 export function keysFromText(text, lang) {
-  if (lang === 'ar') return normalizeArabic(text).match(ARABIC_LETTERS) ?? []
+  if (lang === 'ar') {
+    return mergeArabicPrefixes(normalizeArabic(text).match(ARABIC_LETTERS) ?? [])
+  }
   return (normalizeEnglish(text).match(LATIN_WORDS) ?? []).map(key => ENGLISH_ALIASES.get(key) ?? key)
 }
 
@@ -108,12 +129,29 @@ export function similarity(a, b) {
   return score >= FUZZY_THRESHOLD ? score : 0
 }
 
-export function keysMatch(heard, expected) {
-  return heard === expected || similarity(heard, expected) >= FUZZY_THRESHOLD
+// A leading Arabic conjunction or preposition can be dropped by recognition
+// ("وبين" heard as "بين", "وما" heard as "ما"). Compare both the full words
+// and their conjunction-stripped forms, but never strip a short word such as
+// "في" that merely starts with the same letter.
+function stripArabicPrefix(key) {
+  if (key.length < 3) return key
+  return key[0] === 'و' || key[0] === 'ف' ? key.slice(1) : key
 }
 
-function harmless(key, previous, target, progress) {
-  if (FILLERS.has(key)) return true
+export function keysMatch(heard, expected) {
+  if (!heard || !expected) return false
+  if (heard === expected || similarity(heard, expected) >= FUZZY_THRESHOLD) return true
+  const heardBase = stripArabicPrefix(heard)
+  const expectedBase = stripArabicPrefix(expected)
+  if (heardBase !== heard && similarity(heardBase, expected) >= FUZZY_THRESHOLD) return true
+  if (expectedBase !== expected && similarity(expectedBase, heard) >= FUZZY_THRESHOLD) return true
+  if (heardBase !== heard && expectedBase !== expected) {
+    return similarity(heardBase, expectedBase) >= FUZZY_THRESHOLD
+  }
+  return false
+}
+
+function recentRepeat(key, previous, target, progress) {
   if (previous && key === previous) return true
   for (let index = Math.max(0, progress - REPEAT_WINDOW); index < progress; index++) {
     if (keysMatch(key, target[index])) return true
@@ -122,9 +160,12 @@ function harmless(key, previous, target, progress) {
 }
 
 // Scores a transcript against the prayer starting from `baseline` (the count
-// of words already confirmed before this recognition session). Progress only
-// advances through the next expected word. A trailing non-matching word sets
-// `error`; saying the expected word afterwards clears it and moves forward.
+// of words already confirmed before this recognition session). Progress
+// advances through the next expected word. If the next word is missed but the
+// following word is heard, that one skipped word is returned in `unclear`
+// instead of stalling forever; it is never silently treated as confirmed.
+// A trailing non-matching word sets `error`; saying the expected word
+// afterwards clears it and moves forward.
 export function scoreRecitation(target, baseline, transcript, lang) {
   const start = Math.min(Math.max(0, baseline), target.length)
   const heard = keysFromText(transcript, lang)
@@ -134,6 +175,7 @@ export function scoreRecitation(target, baseline, transcript, lang) {
   let wrongKey = ''
   let wrongCount = 0
   let previous = ''
+  const unclear = []
   for (const key of heard) {
     if (progress >= target.length) break
     if (keysMatch(key, target[progress])) {
@@ -141,7 +183,23 @@ export function scoreRecitation(target, baseline, transcript, lang) {
       matched += 1
       error = false
       wrongKey = ''
-    } else if (!harmless(key, previous, target, progress)) {
+    } else if (FILLERS.has(key)) {
+      // Filler sounds and hesitations do not block progress.
+    } else if (
+      key.length >= 3
+      && progress + 1 < target.length
+      && keysMatch(key, target[progress + 1])
+    ) {
+      // One missed word followed by a clearly longer matched word: keep
+      // moving, but mark the missed word as unclear so the reader can see it.
+      unclear.push(progress)
+      progress += 2
+      matched += 1
+      error = false
+      wrongKey = ''
+    } else if (recentRepeat(key, previous, target, progress)) {
+      // Repeating a recently confirmed word is harmless.
+    } else {
       error = true
       wrongKey = key
       wrongCount += 1
@@ -155,6 +213,7 @@ export function scoreRecitation(target, baseline, transcript, lang) {
     error,
     wrongKey,
     wrongCount,
+    unclear,
     complete: progress >= target.length,
   }
 }
@@ -173,6 +232,7 @@ export function bestRecitation(target, baseline, transcripts, lang) {
     const better = score.progress > best.progress
       || (score.progress === best.progress && best.error && !score.error)
       || (score.progress === best.progress && score.error === best.error && score.wrongCount < best.wrongCount)
+      || (score.progress === best.progress && score.error === best.error && score.wrongCount === best.wrongCount && score.unclear.length < best.unclear.length)
     if (better) best = score
   }
   return best ?? {
@@ -182,6 +242,7 @@ export function bestRecitation(target, baseline, transcripts, lang) {
     error: false,
     wrongKey: '',
     wrongCount: 0,
+    unclear: [],
     complete: baseline >= target.length,
     transcript: '',
   }

@@ -19,6 +19,13 @@ const LANGUAGES = {
   en: { code: 'en-US', label: 'Meaning' },
 }
 const HIDDEN_KEY = 'salafic:salah-hidden'
+const STABLE_RESULT_MS = 750
+
+function tailTranscript(text, max = 12) {
+  const words = text.trim().split(/\s+/).filter(Boolean)
+  if (!words.length) return ''
+  return words.length > max ? `… ${words.slice(-max).join(' ')}` : words.join(' ')
+}
 
 function readHidden() {
   try { return window.sessionStorage.getItem(HIDDEN_KEY) === '1' } catch { return false }
@@ -65,17 +72,21 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
 
   const [confirmed, setConfirmed] = useState(0)
   const [preview, setPreview] = useState(0)
-  const [revealed, setRevealed] = useState(0)
   const [listening, setListening] = useState(false)
   const [complete, setComplete] = useState(false)
   const [alert, setAlert] = useState(false)
   const [status, setStatus] = useState('')
+  const [heard, setHeard] = useState('')
+  const [unclear, setUnclear] = useState([])
 
   const runtime = useRef({
     run: 0,
     desired: false,
     recognition: null,
     timer: null,
+    pendingTimer: null,
+    pendingPreview: 0,
+    pendingUnclear: [],
     retries: 0,
     startedAt: 0,
     baseline: 0,
@@ -83,6 +94,9 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
     processedFinals: 0,
     issueKey: '',
     issueCount: 0,
+    lastError: '',
+    bestFinalText: '',
+    unclear: new Set(),
   })
   const panelRef = useRef(null)
   const wordRefs = useRef([])
@@ -94,6 +108,8 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
     rt.run += 1
     clearTimeout(rt.timer)
     rt.timer = null
+    clearTimeout(rt.pendingTimer)
+    rt.pendingTimer = null
     const recognition = rt.recognition
     rt.recognition = null
     try { recognition?.abort() } catch { /* already stopped */ }
@@ -123,11 +139,10 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
     }
   }, [listening])
 
-  const shown = Math.max(confirmed, preview)
   const focusIndex = Math.min(
     total - 1,
     hidden
-      ? Math.max(0, shown - 1)
+      ? Math.max(0, confirmed - 1)
       : preview > confirmed
         ? preview - 1
         : Math.min(confirmed, total - 1),
@@ -157,29 +172,67 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
     setAlert(value)
   }
 
+  function clearPending(rt) {
+    clearTimeout(rt.pendingTimer)
+    rt.pendingTimer = null
+    rt.pendingPreview = 0
+    rt.pendingUnclear = []
+  }
+
+  function addUnclear(indices, minimum = 0) {
+    if (!indices?.length) return
+    const rt = runtime.current
+    let changed = false
+    for (const index of indices) {
+      if (index < minimum || index >= total) continue
+      if (!rt.unclear.has(index)) {
+        rt.unclear.add(index)
+        changed = true
+      }
+    }
+    if (changed) setUnclear([...rt.unclear].sort((a, b) => a - b))
+  }
+
+  function applyRecitationScore(rt, score) {
+    const previous = rt.confirmed
+    // score.progress is already absolute: it starts from the session baseline.
+    const reached = Math.max(previous, Math.min(total, score.progress))
+    if (score.unclear?.length) addUnclear(score.unclear, previous)
+    if (reached > previous) {
+      rt.confirmed = reached
+      setConfirmed(reached)
+    }
+    return reached
+  }
+
   function finish() {
     const rt = runtime.current
     rt.desired = false
     rt.run += 1
     clearTimeout(rt.timer)
     rt.timer = null
+    clearPending(rt)
     const recognition = rt.recognition
     rt.recognition = null
     rt.confirmed = total
     rt.issueKey = ''
     rt.issueCount = 0
+    rt.bestFinalText = ''
     setConfirmed(total)
     setPreview(total)
-    setRevealed(total)
     setComplete(true)
     setListening(false)
     setAlert(false)
-    setStatus('Prayer complete — well done.')
+    const unclearCount = rt.unclear.size
+    setStatus(unclearCount
+      ? `Prayer complete — review ${unclearCount === 1 ? 'the unclear word' : `${unclearCount} unclear words`}.`
+      : 'Prayer complete — well done.')
     try { recognition?.abort() } catch { /* already stopped */ }
   }
 
   function launch(rt, run) {
     if (!rt.desired || rt.run !== run || !Recognition) return
+    clearPending(rt)
     const recognition = new Recognition()
     rt.recognition = recognition
     // Every browser recognition session is scored from the words already
@@ -188,6 +241,8 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
     rt.processedFinals = 0
     rt.issueKey = ''
     rt.issueCount = 0
+    rt.lastError = ''
+    rt.bestFinalText = ''
     setPreview(rt.confirmed)
     recognition.lang = LANGUAGES[lang].code
     recognition.continuous = true
@@ -197,6 +252,7 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
     recognition.onstart = () => {
       if (rt.recognition !== recognition || rt.run !== run) return
       rt.startedAt = Date.now()
+      rt.lastError = ''
       setStatus(rt.confirmed ? 'Listening — continue from your place.' : 'Listening — start reciting.')
     }
 
@@ -204,64 +260,71 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
       if (rt.recognition !== recognition || rt.run !== run) return
       rt.retries = 0
       const results = event.results
-      let finalText = ''
-      let finals = 0
-      let lastResult = null
+      const finalResults = []
+      const interimResults = []
       for (let index = 0; index < results.length; index++) {
         const result = results[index]
-        if (result.isFinal) {
-          finals += 1
-          const text = result[0]?.transcript?.trim()
-          if (text) finalText = finalText ? finalText + ' ' + text : text
-        } else {
-          lastResult = result
-        }
+        if (result.isFinal) finalResults.push(result)
+        else interimResults.push(result)
       }
-      const finalChanged = finals > rt.processedFinals
-      rt.processedFinals = finals
+
+      const finalChanged = finalResults.length > rt.processedFinals
+      rt.processedFinals = finalResults.length
 
       if (finalChanged) {
-        const score = bestRecitation(target, rt.baseline, [finalText], lang)
-        const reached = Math.max(rt.confirmed, Math.min(total, rt.baseline + score.progress))
-        if (reached !== rt.confirmed) {
-          rt.confirmed = reached
-          setConfirmed(reached)
-          setRevealed(value => Math.max(value, reached))
+        clearPending(rt)
+        const candidates = []
+        const maxAlternatives = finalResults.reduce((most, result) => Math.max(most, result.length), 0)
+        for (let alternative = 0; alternative < maxAlternatives; alternative++) {
+          let text = ''
+          for (const result of finalResults) {
+            const value = result[alternative]?.transcript?.trim() || result[0]?.transcript?.trim()
+            if (value) text = text ? `${text} ${value}` : value
+          }
+          if (text) candidates.push(text)
         }
+        if (!candidates.length) candidates.push('')
+        const score = bestRecitation(target, rt.baseline, candidates, lang)
+        rt.bestFinalText = score.transcript || ''
+        if (score.transcript) setHeard(tailTranscript(score.transcript))
+        const reached = applyRecitationScore(rt, score)
         if (reached >= total) {
           finish()
           return
         }
-        if (score.error) {
-          rememberAlert(true)
-        } else if (score.heard > 0) {
-          rememberAlert(false)
-        }
+        if (score.error) rememberAlert(true)
+        else if (score.heard > 0) rememberAlert(false)
       }
 
       let interimScore = null
-      if (lastResult) {
+      if (interimResults.length) {
         const candidates = []
-        for (let alternative = 0; alternative < lastResult.length; alternative++) {
-          const text = lastResult[alternative]?.transcript?.trim()
-          if (!text) continue
-          candidates.push(finalText ? finalText + ' ' + text : text)
+        const maxAlternatives = interimResults.reduce((most, result) => Math.max(most, result.length), 0)
+        for (let alternative = 0; alternative < maxAlternatives; alternative++) {
+          let text = rt.bestFinalText
+          for (const result of interimResults) {
+            const value = result[alternative]?.transcript?.trim() || result[0]?.transcript?.trim()
+            if (value) text = text ? `${text} ${value}` : value
+          }
+          if (text) candidates.push(text)
         }
         if (candidates.length) interimScore = bestRecitation(target, rt.baseline, candidates, lang)
       }
 
       if (!interimScore) {
         setPreview(rt.confirmed)
+        clearPending(rt)
         return
       }
-      const previewCount = Math.max(rt.confirmed, Math.min(total, rt.baseline + interimScore.progress))
+
+      if (interimScore.transcript) setHeard(tailTranscript(interimScore.transcript))
+      const previewCount = Math.max(rt.confirmed, Math.min(total, interimScore.progress))
       setPreview(previewCount)
-      setRevealed(value => Math.max(value, previewCount))
 
       if (!interimScore.complete && interimScore.error && interimScore.wrongKey) {
         // A single noisy interim guess is ignored. The same unexpected word
         // across consecutive updates is a real mismatch worth flagging.
-        const issue = `${rt.baseline + interimScore.progress}:${interimScore.wrongKey}`
+        const issue = `${rt.baseline}:${interimScore.progress}:${interimScore.wrongKey}`
         if (rt.issueKey === issue) rt.issueCount += 1
         else { rt.issueKey = issue; rt.issueCount = 1 }
         if (rt.issueCount >= 2) setAlert(true)
@@ -271,6 +334,36 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
           rt.issueCount = 0
         }
         setAlert(false)
+      }
+
+      if (!interimScore.error && previewCount > rt.confirmed) {
+        // Clean interim results become confirmed after a short stable pause so
+        // progress does not wait for browsers that finalize late or not at all.
+        rt.pendingPreview = previewCount
+        rt.pendingUnclear = interimScore.unclear ?? []
+        if (!rt.pendingTimer) {
+          rt.pendingTimer = setTimeout(() => {
+            rt.pendingTimer = null
+            if (!rt.desired || rt.run !== run || rt.recognition !== recognition) return
+            const targetCount = rt.pendingPreview
+            const pendingUnclear = rt.pendingUnclear
+            rt.pendingPreview = 0
+            rt.pendingUnclear = []
+            if (targetCount <= rt.confirmed) return
+            const previous = rt.confirmed
+            if (pendingUnclear.length) addUnclear(pendingUnclear, previous)
+            rt.confirmed = targetCount
+            setConfirmed(targetCount)
+            if (targetCount >= total) {
+              finish()
+              return
+            }
+            rememberAlert(false)
+            setStatus('Listening — continue from your place.')
+          }, STABLE_RESULT_MS)
+        }
+      } else {
+        clearPending(rt)
       }
     }
 
@@ -284,7 +377,13 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
       } else if (error === 'language-not-supported') {
         stop('This browser does not support the selected recognition language. Use Chrome or Edge.')
       } else if (error === 'network') {
+        rt.lastError = 'network'
         setStatus('Speech service unreachable — retrying…')
+      } else if (error === 'no-speech') {
+        rt.lastError = 'no-speech'
+        setStatus('No speech heard — still listening.')
+      } else if (error === 'aborted') {
+        rt.lastError = 'aborted'
       }
       // no-speech, aborted, and network failures end the session; onend reconnects.
     }
@@ -292,11 +391,16 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
     recognition.onend = () => {
       if (rt.recognition !== recognition || rt.run !== run) return
       rt.recognition = null
+      clearPending(rt)
       if (!rt.desired) return
       if (rt.retries > 0 && Date.now() - rt.startedAt > 5000) rt.retries = 0
       rt.retries += 1
       const delay = Math.min(4000, 300 * 2 ** Math.min(rt.retries - 1, 4))
-      setStatus('Reconnecting microphone…')
+      const reason = rt.lastError
+      rt.lastError = ''
+      if (reason === 'network') setStatus('Speech service unreachable — reconnecting…')
+      else if (reason === 'no-speech') setStatus('No speech heard — reconnecting…')
+      else setStatus('Reconnecting microphone…')
       rt.timer = setTimeout(() => {
         rt.timer = null
         if (rt.desired && rt.run === run) launch(rt, run)
@@ -313,7 +417,7 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
         stop('Speech recognition could not start. Show the text and read it without listening.')
         return
       }
-      setStatus('Reconnecting microphone…')
+      setStatus('Microphone could not start — retrying…')
       rt.timer = setTimeout(() => {
         rt.timer = null
         if (rt.desired && rt.run === run) launch(rt, run)
@@ -328,8 +432,11 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
     rt.retries = 0
     rt.issueKey = ''
     rt.issueCount = 0
+    rt.lastError = ''
+    rt.bestFinalText = ''
     clearTimeout(rt.timer)
     rt.timer = null
+    clearPending(rt)
     const recognition = rt.recognition
     rt.recognition = null
     setListening(false)
@@ -345,11 +452,13 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
     if (rt.desired) return
     clearTimeout(rt.timer)
     rt.timer = null
+    clearPending(rt)
     if (complete) {
       rt.confirmed = 0
+      rt.unclear.clear()
+      setUnclear([])
       setConfirmed(0)
       setPreview(0)
-      setRevealed(0)
       setComplete(false)
     }
     rt.desired = true
@@ -358,6 +467,9 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
     rt.baseline = rt.confirmed
     rt.issueKey = ''
     rt.issueCount = 0
+    rt.lastError = ''
+    rt.bestFinalText = ''
+    setHeard('')
     setAlert(false)
     setListening(true)
     setStatus('Starting microphone…')
@@ -367,10 +479,61 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
   function restart() {
     const rt = runtime.current
     rt.confirmed = 0
+    rt.unclear.clear()
+    rt.bestFinalText = ''
+    setUnclear([])
     setConfirmed(0)
-    setRevealed(0)
+    setPreview(0)
     setComplete(false)
+    setHeard('')
     stop('Reset to the beginning. Press listen when ready.')
+  }
+
+  function markNext() {
+    if (complete) return
+    const rt = runtime.current
+    const next = Math.min(total, rt.confirmed + 1)
+    if (next <= rt.confirmed) return
+    clearPending(rt)
+    clearTimeout(rt.timer)
+    rt.timer = null
+    rt.issueKey = ''
+    rt.issueCount = 0
+    setAlert(false)
+    rt.confirmed = next
+    setConfirmed(next)
+    setPreview(next)
+    if (next >= total) {
+      finish()
+      return
+    }
+    if (listening) {
+      // Restart from the new confirmed baseline so the rest of the session is
+      // scored from the word after the one marked manually.
+      const recognition = rt.recognition
+      rt.recognition = null
+      try { recognition?.abort() } catch { /* already stopped */ }
+      rt.run += 1
+      rt.baseline = next
+      rt.processedFinals = 0
+      rt.issueKey = ''
+      rt.issueCount = 0
+      rt.lastError = ''
+      rt.bestFinalText = ''
+      setHeard('')
+      setStatus('Starting microphone…')
+      launch(rt, rt.run)
+    } else {
+      setStatus('')
+    }
+  }
+
+  function acceptUnclear(index) {
+    const rt = runtime.current
+    if (!rt.unclear.has(index)) return
+    rt.unclear.delete(index)
+    setUnclear([...rt.unclear].sort((a, b) => a - b))
+    if (complete && rt.unclear.size === 0) setStatus('Prayer complete — well done.')
   }
 
   function toggle() {
@@ -378,8 +541,10 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
     else start()
   }
 
-  const canRestart = confirmed > 0 || revealed > 0 || preview > confirmed || listening || complete || alert
+  const canRestart = confirmed > 0 || preview > confirmed || listening || complete || alert || heard !== ''
+  const showManual = Boolean(Recognition) && !complete && (listening || confirmed > 0 || alert)
   const progressPercent = total ? Math.round((confirmed / total) * 100) : 0
+  const unclearIndices = new Set(unclear)
   const listenLabel = listening ? 'Stop' : complete ? 'Recite again' : confirmed > 0 ? 'Continue' : 'Listen'
   const listenAria = listening
     ? 'Stop listening'
@@ -441,7 +606,7 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
 
       <section className="salah-stage" aria-label="Live recitation">
         <div className="salah-wave-wrap">
-          <KhutbaWaveform active={listening} />
+          <KhutbaWaveform active={listening} synthetic={false} />
           <button
             type="button"
             className={listening ? 'salah-listen is-listening' : 'salah-listen'}
@@ -461,6 +626,22 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
           {complete && <CheckCircle size={17} weight="fill" aria-hidden="true" />}
           <span>{statusText}</span>
         </p>
+        {Recognition && <div className="salah-heard-row">
+          <p className="salah-heard">
+            <span className="salah-heard-label">Heard</span>
+            <span
+              className={heard ? 'salah-heard-text' : 'salah-heard-text is-empty'}
+              lang={heard && isArabic ? 'ar' : 'en'}
+              dir={heard && isArabic ? 'rtl' : 'ltr'}
+            >{heard || (listening ? 'Waiting for speech…' : 'Press listen to see the live transcript.')}</span>
+          </p>
+          {showManual && <button
+            type="button"
+            className="salah-mark"
+            onClick={markNext}
+            aria-label="Mark the next word as recited"
+          >Mark next word done</button>}
+        </div>}
       </section>
 
       {alert && <div className="salah-alert" role="alert">
@@ -470,6 +651,7 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
           {hidden
             ? 'That does not match the next words. Continue from the outlined space — listening is still on.'
             : 'That does not match the next words. Continue from the highlighted word — listening is still on.'}
+          {' '}If the microphone missed you, select Mark next word done.
         </p>
       </div>}
 
@@ -479,7 +661,9 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
         </div>
         <div className="salah-reader-meta">
           <span className="salah-reader-mode">{LANGUAGES[lang].label}</span>
-          <span className="salah-reader-count">{confirmed} of {total} words</span>
+          <span className="salah-reader-count">
+            {confirmed} of {total} words{unclear.length > 0 ? ` · ${unclear.length} unclear` : ''}
+          </span>
         </div>
         <p
           className={isArabic ? 'salah-text salah-text-ar' : 'salah-text salah-text-en'}
@@ -487,22 +671,34 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
           dir={isArabic ? 'rtl' : 'ltr'}
         >
           {tokens.map((token, index) => {
-            const visible = !hidden || index < revealed
+            const visible = !hidden || index < confirmed
             const isNext = index === confirmed && !complete
+            const isUnclear = unclearIndices.has(index)
             let className = 'salah-word'
             if (visible) className += ' is-visible'
             else className += ' is-masked'
-            if (index < confirmed) className += ' is-done'
-            else if (index < preview) className += ' is-active'
+            if (index < confirmed) className += isUnclear ? ' is-unclear' : ' is-done'
+            else if (index < preview && visible) className += ' is-active'
             else if (isNext && !alert) className += ' is-next'
             if (alert && isNext) className += ' is-warning'
             return <span key={index}>
               {index > 0 ? ' ' : null}
-              <span
-                ref={element => { wordRefs.current[index] = element }}
-                className={className}
-                aria-hidden={visible ? undefined : true}
-              >{token.raw}</span>
+              {isUnclear
+                ? <button
+                  type="button"
+                  ref={element => { wordRefs.current[index] = element }}
+                  className={`${className} salah-word-button`}
+                  onClick={() => acceptUnclear(index)}
+                  title="Mark this unclear word as recited"
+                >
+                  {token.raw}
+                  <span className="sr-only"> — unclear. Select to mark as recited.</span>
+                </button>
+                : <span
+                  ref={element => { wordRefs.current[index] = element }}
+                  className={className}
+                  aria-hidden={visible ? undefined : true}
+                >{token.raw}</span>}
             </span>
           })}
         </p>

@@ -59,6 +59,19 @@ test('normalization folds Arabic letter variants and English case and punctuatio
   assert.equal(similarity('من', 'عن'), 0)
 })
 
+test('split, attached, and dropped Arabic conjunctions still match', () => {
+  assert.equal(keysFromText('اللهم باعد بيني و بين خطاياي', 'ar').join(' '), 'اللهم باعد بيني وبين خطاياي')
+  assert.equal(keysMatch('بين', 'وبين'), true)
+  assert.equal(keysMatch('ما', 'وما'), true)
+  assert.equal(keysMatch('في', 'في'), true)
+  const target = ['اللهم', 'باعد', 'بيني', 'وبين', 'خطاياي']
+  assert.equal(scoreRecitation(target, 0, 'اللهم باعد بيني و بين خطاياي', 'ar').progress, 5)
+  assert.equal(scoreRecitation(target, 0, 'اللهم باعد بيني بين خطاياي', 'ar').progress, 5)
+  const stalled = scoreRecitation(target, 0, 'اللهم باعد بيني وما', 'ar')
+  assert.equal(stalled.progress, 3)
+  assert.equal(stalled.error, true)
+})
+
 test('both full Arabic and English recitations complete from the beginning', () => {
   for (const prayer of salahPrayers) {
     for (const lang of ['ar', 'en']) {
@@ -115,15 +128,48 @@ test('saying the right words after a wrong word clears the error in the same phr
   assert.equal(wrongAgain.wrongKey, 'banana')
 })
 
-test('skipping ahead never silently advances past the next expected word', () => {
+test('one skipped word is marked unclear while later words still advance', () => {
   const target = ['اللهم', 'باعد', 'بيني', 'وبين', 'خطاياي']
   const skipped = scoreRecitation(target, 0, 'اللهم بيني وبين خطاياي', 'ar')
-  assert.equal(skipped.progress, 1)
-  assert.equal(skipped.error, true)
+  assert.equal(skipped.progress, 5)
+  assert.equal(skipped.matched, 4)
+  assert.deepEqual(skipped.unclear, [1])
+  assert.equal(skipped.error, false)
+  assert.equal(skipped.complete, true)
 
   const recovered = scoreRecitation(target, 1, 'باعد بيني وبين خطاياي', 'ar')
   assert.equal(recovered.progress, 5)
   assert.equal(recovered.complete, true)
+
+  const openingTarget = recitationOf(opening.ar, 'ar')
+  const skippedVariant = scoreRecitation(
+    openingTarget,
+    0,
+    'اللهم باعد بيني وبين خطاياي كما بين المشرق',
+    'ar',
+  )
+  assert.equal(skippedVariant.progress, 9)
+  assert.deepEqual(skippedVariant.unclear, [6])
+  assert.equal(skippedVariant.error, false)
+
+  const resumed = scoreRecitation(openingTarget, 5, 'كما بين المشرق', 'ar')
+  assert.equal(resumed.progress, 9)
+  assert.deepEqual(resumed.unclear, [6])
+  assert.equal(resumed.error, false)
+})
+
+test('a short accidental word does not skip a longer unmatched word', () => {
+  const target = recitationOf(opening.en, 'en')
+  const short = scoreRecitation(target, 0, 'o allah me', 'en')
+  assert.equal(short.progress, 2)
+  assert.equal(short.error, true)
+  assert.deepEqual(short.unclear, [])
+
+  const arabic = ['اللهم', 'باعد', 'بيني', 'وبين']
+  const far = scoreRecitation(arabic, 0, 'اللهم كلام', 'ar')
+  assert.equal(far.progress, 1)
+  assert.equal(far.error, true)
+  assert.deepEqual(far.unclear, [])
 })
 
 test('repeating completed words or hesitating is treated as harmless', () => {
@@ -150,6 +196,11 @@ test('bestRecitation prefers further clean progress over noisy alternatives', ()
   assert.equal(trailing.progress, 3)
   assert.equal(trailing.error, true)
   assert.equal(trailing.transcript, 'اللهم باعد بيني شيء')
+
+  const skipped = bestRecitation(target, 0, ['اللهم بيني وبين'], 'ar')
+  assert.equal(skipped.progress, 4)
+  assert.equal(skipped.error, false)
+  assert.deepEqual(skipped.unclear, [1])
 })
 
 test('a confirmed baseline resumes a later recognition session without repeating earlier words', () => {

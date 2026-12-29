@@ -2,8 +2,9 @@ import { useEffect, useRef } from 'react'
 
 // Mirrored microphone waveform drawn through a horizontal center line.
 // Uses Web Audio for live amplitude and falls back to a gentle synthetic
-// animation when audio analysis is unavailable or blocked.
-export default function KhutbaWaveform({ active }) {
+// animation when audio analysis is unavailable or blocked, unless the caller
+// opts out to show a truthful idle line instead.
+export default function KhutbaWaveform({ active, synthetic = true }) {
   const canvasRef = useRef(null)
 
   useEffect(() => {
@@ -75,11 +76,13 @@ export default function KhutbaWaveform({ active }) {
             const next = previous * 0.62 + raw * 0.38
             smoothed[index] = next
             amplitude = 0.07 + Math.min(1, Math.pow(next, 1.15) * 1.35) * 0.93
-          } else if (reduced) {
-            amplitude = 0.16
-          } else {
-            const wave = Math.sin(phase + index * 0.55) * Math.sin(phase * 0.7 + index * 0.19)
-            amplitude = 0.12 + Math.abs(wave) * 0.5 * (0.78 + 0.22 * Math.sin(phase * 1.3))
+          } else if (synthetic) {
+            if (reduced) {
+              amplitude = 0.16
+            } else {
+              const wave = Math.sin(phase + index * 0.55) * Math.sin(phase * 0.7 + index * 0.19)
+              amplitude = 0.12 + Math.abs(wave) * 0.5 * (0.78 + 0.22 * Math.sin(phase * 1.3))
+            }
           }
         }
         const edge = Math.pow(Math.sin(((index + 0.5) / count) * Math.PI), 0.55)
@@ -169,7 +172,7 @@ export default function KhutbaWaveform({ active }) {
       try { source?.disconnect() } catch { /* already disconnected */ }
       if (audioContext && audioContext.state !== 'closed') audioContext.close().catch(() => {})
     }
-  }, [active])
+  }, [active, synthetic])
 
   return <div className="khutba-listen-wave" aria-hidden="true"><canvas ref={canvasRef} /></div>
 }
