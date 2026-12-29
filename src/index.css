@@ -232,6 +232,150 @@
 @media (max-width: 380px) {
   .khutba-listen-back span { display: none; }
 }
+
+/* Salah recitation practice */
+.salah-page { height: 100dvh; min-height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: var(--t-canvas); color: var(--t-ink); }
+.salah-catalog { height: auto; overflow: visible; }
+.salah-top { flex-shrink: 0; border-bottom: 1px solid var(--t-line); background: var(--t-surface); background: color-mix(in srgb, var(--t-surface) 94%, transparent); backdrop-filter: blur(12px); }
+.salah-top-bar { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 1040px; min-height: 58px; margin: auto; padding: 8px 24px; }
+.salah-home { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; min-height: 40px; margin-inline-start: -8px; padding: 6px 9px; border-radius: 9px; color: var(--t-ink-secondary); font-size: 13px; font-weight: 650; text-decoration: none; transition: background-color .16s ease, color .16s ease; }
+.salah-home:hover { background: var(--t-primary-soft); color: var(--t-primary); }
+.salah-heading { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; }
+.salah-heading h1 { margin: 0; overflow: hidden; color: var(--t-ink); font-size: 16px; font-weight: 700; letter-spacing: -.02em; text-overflow: ellipsis; white-space: nowrap; }
+.salah-heading p { margin: 0; overflow: hidden; color: var(--t-ink-secondary); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.salah-top-tag { flex-shrink: 0; max-width: min(34vw, 240px); overflow: hidden; padding: .3rem .65rem; border: 1px solid var(--t-line); border-radius: 999px; color: var(--t-ink-secondary); font: 12px/1.4 "Noto Kufi Arabic", sans-serif; text-overflow: ellipsis; white-space: nowrap; }
+.salah-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 1040px; margin: 0 auto; padding: 18px 24px 22px; }
+.salah-main.salah-catalog-main { display: block; padding: 34px 24px 56px; }
+.salah-catalog-hero { max-width: 680px; margin-bottom: 30px; }
+.salah-catalog-hero h2 { margin: 0 0 10px; font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 650; line-height: 1.05; letter-spacing: -.045em; }
+.salah-catalog-hero > p:last-child { margin: 0; color: var(--t-ink-secondary); font-size: 14px; line-height: 1.65; }
+.salah-category { display: grid; gap: 12px; padding-top: 22px; border-top: 1px solid var(--t-line); }
+.salah-category + .salah-category { margin-top: 30px; }
+.salah-picker-head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 4px 28px; }
+.salah-eyebrow { margin: 0 0 3px; color: var(--t-primary); font-size: 10px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.salah-picker-head h2 { margin: 0; font-size: clamp(1.2rem, 2vw, 1.55rem); font-weight: 650; line-height: 1.2; letter-spacing: -.025em; }
+.salah-picker-intro { max-width: 56ch; margin: 0; color: var(--t-ink-secondary); font-size: 12.5px; line-height: 1.55; text-align: right; }
+.salah-picker-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.salah-picker-card { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 16px; border: 1px solid var(--t-line); border-radius: 16px; background: var(--t-surface); color: var(--t-ink); text-align: left; text-decoration: none; cursor: pointer; transition: transform .16s ease, border-color .16s ease, background-color .16s ease, box-shadow .16s ease; }
+.salah-picker-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--t-primary) 40%, var(--t-line)); box-shadow: 0 16px 36px -28px color-mix(in srgb, var(--t-primary) 60%, transparent); }
+.salah-picker-card:hover .salah-picker-open { gap: 9px; }
+.salah-picker-index { flex-shrink: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--t-primary-soft); color: var(--t-primary); font-size: 10.5px; font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.salah-picker-copy { flex: 1; display: grid; gap: 3px; min-width: 0; }
+.salah-picker-copy strong { overflow: hidden; font-size: 15px; font-weight: 650; letter-spacing: -.01em; text-overflow: ellipsis; white-space: nowrap; }
+.salah-picker-summary { color: var(--t-ink-secondary); font-size: 12px; font-weight: 500; line-height: 1.4; }
+.salah-picker-ar { justify-self: start; max-width: 100%; margin-top: 1px; overflow: hidden; color: var(--t-ink-secondary); font: 12.5px/1.8 "Noto Kufi Arabic", sans-serif; text-overflow: ellipsis; white-space: nowrap; }
+.salah-picker-source { overflow: hidden; color: var(--t-ink-secondary); font-size: 10px; font-weight: 600; letter-spacing: .02em; opacity: .72; text-overflow: ellipsis; white-space: nowrap; }
+.salah-picker-open { flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; color: var(--t-primary); font-size: 11px; font-weight: 700; letter-spacing: .02em; transition: gap .16s ease; }
+.salah-toolbar { flex-shrink: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; }
+.salah-control-group { display: flex; align-items: center; gap: 8px; }
+.salah-control-label { color: var(--t-ink-secondary); font-size: 10.5px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+.salah-segment { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--t-line); border-radius: 11px; background: var(--t-surface); }
+.salah-segment button { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--t-ink-secondary); font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1; cursor: pointer; transition: background-color .16s ease, color .16s ease, box-shadow .16s ease; }
+.salah-segment button:hover { color: var(--t-ink); }
+.salah-segment button[aria-pressed="true"] { background: var(--t-primary); color: #fff; box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--t-primary) 70%, transparent); }
+[data-theme="dark"] .salah-segment button[aria-pressed="true"] { color: #0b1220; }
+.salah-reset { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; margin-inline-start: auto; padding: 7px 12px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--t-ink-secondary); font: inherit; font-size: 12.5px; font-weight: 650; cursor: pointer; transition: background-color .16s ease, border-color .16s ease, color .16s ease; }
+.salah-reset:hover:not(:disabled) { border-color: var(--t-line); background: var(--t-surface); color: var(--t-ink); }
+.salah-reset:disabled { opacity: .38; cursor: not-allowed; }
+.salah-stage { flex-shrink: 0; display: grid; justify-items: center; gap: 4px; }
+.salah-wave-wrap { position: relative; display: grid; place-items: center; width: min(100%, 640px); height: clamp(84px, 13vh, 122px); }
+.salah-wave-wrap canvas { display: block; width: 100%; height: 100%; }
+.salah-listen { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 122px; min-height: 46px; padding: 10px 22px; border: 1px solid color-mix(in srgb, var(--t-primary) 45%, var(--t-line)); border-radius: 999px; background: var(--t-surface); color: var(--t-primary); font: inherit; font-size: 14px; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: 0 8px 26px -10px color-mix(in srgb, var(--t-primary) 38%, transparent), 0 0 0 8px var(--t-canvas); transition: transform .16s ease, background-color .16s ease, color .16s ease, box-shadow .16s ease; }
+.salah-listen:hover:not(:disabled) { transform: scale(1.035); }
+.salah-listen:active:not(:disabled) { transform: scale(.98); }
+.salah-listen:disabled { opacity: .48; cursor: not-allowed; }
+.salah-listen.is-listening { border-color: var(--t-primary); background: var(--t-primary); color: #fff; }
+[data-theme="dark"] .salah-listen.is-listening { color: #0b1220; }
+.salah-listen.is-listening::after { content: ""; position: absolute; inset: -1px; border: 1px solid var(--t-primary); border-radius: inherit; animation: salah-listen-pulse 1.8s ease-out infinite; pointer-events: none; }
+@keyframes salah-listen-pulse { from { opacity: .5; transform: scale(1); } to { opacity: 0; transform: scale(1.28); } }
+.salah-status { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 1.4em; max-width: 68ch; margin: 0; color: var(--t-ink-secondary); font-size: 12.5px; font-weight: 600; line-height: 1.5; text-align: center; }
+.salah-status.is-complete { color: var(--t-positive); }
+.salah-status.is-alerting { color: var(--t-negative); }
+.salah-alert { flex-shrink: 0; display: flex; align-items: flex-start; gap: 9px; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--t-negative) 45%, var(--t-line)); border-radius: 12px; background: color-mix(in srgb, var(--t-negative) 8%, var(--t-surface)); color: var(--t-ink); animation: salah-alert-in .2s ease-out; }
+.salah-alert svg { flex-shrink: 0; margin-top: 1px; color: var(--t-negative); }
+.salah-alert p { margin: 0; font-size: 12.5px; line-height: 1.55; }
+.salah-alert strong { color: var(--t-negative); font-weight: 700; }
+@keyframes salah-alert-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.salah-reader { position: relative; flex: 1 1 220px; min-height: 150px; overflow-y: auto; overscroll-behavior: contain; padding: 18px clamp(20px, 4vw, 44px) 24px; border: 1px solid var(--t-line); border-radius: 18px; background: var(--t-surface); box-shadow: 0 18px 48px -36px color-mix(in srgb, var(--t-ink) 45%, transparent); scrollbar-color: var(--t-line) transparent; scrollbar-width: thin; }
+.salah-reader:focus-visible { outline: 2px solid var(--t-primary); outline-offset: 2px; }
+.salah-reader-progress { height: 3px; overflow: hidden; border-radius: 999px; background: var(--t-surface-subtle); }
+.salah-reader-progress span { display: block; height: 100%; border-radius: inherit; background: var(--t-primary); transition: width .25s ease; }
+.salah-reader-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 18px; color: var(--t-ink-secondary); font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.salah-reader-mode { display: inline-flex; align-items: center; gap: 6px; color: var(--t-primary); }
+.salah-reader-mode::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.salah-reader-count { font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+.salah-text { margin: 0; color: var(--t-ink); text-align: start; overflow-wrap: break-word; }
+.salah-text-ar { font-family: "Noto Kufi Arabic", "Noto Naskh Arabic", sans-serif; font-size: clamp(1.55rem, 2.7vw, 2.2rem); font-weight: 500; line-height: 2.05; }
+.salah-text-en { max-width: 72ch; font-size: clamp(1.2rem, 2.15vw, 1.7rem); font-weight: 500; line-height: 1.82; letter-spacing: -.012em; }
+.salah-word { display: inline-block; margin: 0 .02em; padding: .02em .12em; border-radius: 7px; color: var(--t-ink); transition: color .2s ease, background-color .2s ease, box-shadow .2s ease, opacity .2s ease; }
+.salah-word.is-visible { animation: salah-word-in .24s ease-out; }
+@keyframes salah-word-in { from { opacity: 0; } to { opacity: 1; } }
+.salah-word.is-masked { color: transparent; -webkit-text-fill-color: transparent; background: var(--t-surface-subtle); box-shadow: inset 0 0 0 1px var(--t-line); cursor: default; user-select: none; -webkit-user-select: none; }
+.salah-word.is-masked::selection { background: transparent; color: transparent; }
+.salah-word.is-done { color: var(--t-positive); background: color-mix(in srgb, var(--t-positive) 9%, transparent); }
+.salah-word.is-active { color: var(--t-primary); background: var(--t-primary-soft); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--t-primary) 45%, transparent); }
+.salah-word.is-next { box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--t-primary) 45%, transparent); }
+.salah-word.is-warning { color: var(--t-ink); background: color-mix(in srgb, var(--t-negative) 10%, transparent); box-shadow: inset 0 0 0 2px var(--t-negative); animation: salah-warning-pulse 1.3s ease-in-out infinite; }
+.salah-word.is-masked.is-warning { color: transparent; -webkit-text-fill-color: transparent; background: color-mix(in srgb, var(--t-negative) 12%, var(--t-surface-subtle)); }
+@keyframes salah-warning-pulse { 0%, 100% { box-shadow: inset 0 0 0 2px var(--t-negative); } 50% { box-shadow: inset 0 0 0 2px var(--t-negative), 0 0 0 3px color-mix(in srgb, var(--t-negative) 18%, transparent); } }
+.salah-reader-foot { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--t-line); color: var(--t-ink-secondary); font-size: 11.5px; line-height: 1.5; }
+.salah-reader-foot span { flex-shrink: 0; font-size: 10px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+.salah-reader-foot p { margin: 0; }
+.salah-page :is(a, button):focus-visible { outline: 2px solid var(--t-primary); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .salah-page { height: auto; overflow: visible; }
+  .salah-top-bar { padding: 8px 16px; }
+  .salah-heading p { display: none; }
+  .salah-top-tag { padding: .25rem .55rem; font-size: 11px; }
+  .salah-main { padding: 14px 16px 16px; gap: 10px; }
+  .salah-main.salah-catalog-main { padding: 24px 16px 40px; }
+  .salah-catalog-hero { margin-bottom: 24px; }
+  .salah-catalog-hero h2 { font-size: clamp(1.8rem, 9vw, 2.5rem); }
+  .salah-catalog-hero > p:last-child { font-size: 13px; }
+  .salah-category { padding-top: 18px; }
+  .salah-picker-head { align-items: start; gap: 4px; }
+  .salah-picker-intro { text-align: left; font-size: 12px; }
+  .salah-picker-card { gap: 11px; padding: 12px; border-radius: 13px; }
+  .salah-picker-index { width: 28px; height: 28px; border-radius: 8px; font-size: 9.5px; }
+  .salah-picker-copy strong { font-size: 13.5px; }
+  .salah-picker-summary { font-size: 11px; }
+  .salah-picker-ar { font-size: 11.5px; }
+  .salah-picker-source { display: none; }
+  .salah-toolbar { gap: 8px 10px; }
+  .salah-control-group { gap: 6px; }
+  .salah-control-label { font-size: 10px; }
+  .salah-segment button { min-height: 34px; padding: 6px 10px; font-size: 12px; }
+  .salah-reset { min-height: 36px; padding: 6px 8px; }
+  .salah-wave-wrap { height: 88px; }
+  .salah-reader { flex: none; height: min(46vh, 430px); min-height: 220px; padding: 16px 16px 18px; border-radius: 14px; }
+  .salah-reader-meta { margin: 10px 0 14px; }
+  .salah-text-ar { font-size: clamp(1.35rem, 6.2vw, 1.85rem); line-height: 1.95; }
+  .salah-text-en { font-size: clamp(1.1rem, 4.6vw, 1.35rem); line-height: 1.72; }
+  .salah-reader-foot { margin-top: 18px; }
+}
+@media (max-width: 640px) {
+  .salah-picker-grid { grid-template-columns: 1fr; }
+  .salah-picker-open span { display: none; }
+}
+@media (max-width: 480px) {
+  .salah-top-tag { display: none; }
+  .salah-picker-ar { display: none; }
+  .salah-picker-card { padding: 11px 12px; }
+  .salah-picker-summary { font-size: 10.5px; }
+  .salah-control-label { display: none; }
+  .salah-reset { margin-inline-start: auto; }
+}
+@media (min-width: 761px) and (max-height: 700px) {
+  .salah-main { gap: 8px; padding: 10px 20px 14px; }
+  .salah-wave-wrap { height: 60px; }
+  .salah-listen { min-height: 42px; padding: 9px 20px; }
+  .salah-reader { min-height: 96px; padding-top: 14px; }
+  .salah-reader-meta { margin: 7px 0 10px; }
+}
+@media (min-width: 761px) and (max-height: 520px) {
+  .salah-page { height: auto; overflow: visible; }
+  .salah-reader { flex: none; height: 260px; }
+}
 .center-result { display: flex; align-items: center; gap: 24px; padding: 28px 8px; border-bottom: 1px solid var(--t-line); }
 .center-result h2 { font-size: 24px; font-weight: 600; letter-spacing: -.025em; }
 .center-result p:not(.eyebrow) { color: var(--t-ink-secondary); font-size: 14px; margin-top: 6px; }

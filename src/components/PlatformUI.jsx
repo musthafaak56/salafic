@@ -73,6 +73,7 @@ export function PlatformHeader() {
         >
           <NavLink to="/centers">Find a center</NavLink>
           <NavLink to="/quran">Quran</NavLink>
+          <NavLink to="/salah">Salah</NavLink>
           {!user && <NavLink to="/register">Register a center</NavLink>}
           {!managed && <>
           {user && <NavLink to="/onboarding">My requests</NavLink>}

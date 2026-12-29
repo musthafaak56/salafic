@@ -16,6 +16,8 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import { lazy, Suspense } from 'react'
 const Quran = lazy(() => import('./pages/Quran'))
+const Salah = lazy(() => import('./pages/Salah'))
+const SalahPractice = lazy(() => import('./pages/SalahPractice'))
 import QhlsDocuments from './pages/QhlsDocuments'
 import Centers from './pages/Centers'
 import Home from './pages/Home'
@@ -116,6 +118,34 @@ export default function App() {
                     }
                   >
                     <Quran />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/salah"
+                element={
+                  <Suspense
+                    fallback={
+                      <main className="platform-page">
+                        <p role="status">Loading salah…</p>
+                      </main>
+                    }
+                  >
+                    <Salah />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="/salah/:prayerId"
+                element={
+                  <Suspense
+                    fallback={
+                      <main className="platform-page">
+                        <p role="status">Loading salah…</p>
+                      </main>
+                    }
+                  >
+                    <SalahPractice />
                   </Suspense>
                 }
               />

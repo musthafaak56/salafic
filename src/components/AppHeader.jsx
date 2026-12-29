@@ -112,6 +112,19 @@ export default function AppHeader({ area = 'public', onMenuClick, menuOpen }) {
           </NavLink>
 
           <NavLink
+            to="/salah"
+            className={({ isActive }) =>
+              `flex h-10 items-center rounded-xl px-3 text-sm font-medium transition-colors duration-200 ${
+                isActive
+                  ? 'bg-primary-soft text-primary'
+                  : 'text-ink-secondary hover:text-ink'
+              }`
+            }
+          >
+            Salah
+          </NavLink>
+
+          <NavLink
             to="/centers"
             className={({ isActive }) =>
               `flex h-10 items-center rounded-xl px-3 text-sm font-medium transition-colors duration-200 ${
