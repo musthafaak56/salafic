@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { HandsPraying, Headphones, MagnifyingGlass } from '@phosphor-icons/react'
+import { Headphones, MagnifyingGlass } from '@phosphor-icons/react'
 import { Shell } from '../components/PlatformUI'
 import { useAuth } from '../context/AuthContext'
 
@@ -19,7 +19,7 @@ export default function Home() {
           <Headphones size={20} /> Listen to the Quran
         </Link>
         <Link className="landing-secondary" to="/salah">
-          <HandsPraying size={20} /> Pray the salah
+          Learn the Prayers
         </Link>
         <Link className="landing-secondary" to={user ? '/onboarding' : '/register'}>
           Register your masjid or center
