@@ -3,8 +3,14 @@ import { useEffect, useRef } from 'react'
 // Mirrored microphone waveform drawn through a horizontal center line.
 // Uses Web Audio for live amplitude and falls back to a gentle synthetic
 // animation when audio analysis is unavailable or blocked, unless the caller
-// opts out to show a truthful idle line instead.
-export default function KhutbaWaveform({ active, synthetic = true }) {
+// opts out to show a truthful idle line instead. Callers can also pass a
+// microphone stream they already own (ownMic={false}).
+export default function KhutbaWaveform({
+  active,
+  synthetic = true,
+  stream: providedStream = null,
+  ownMic = true,
+}) {
   const canvasRef = useRef(null)
 
   useEffect(() => {
@@ -17,7 +23,8 @@ export default function KhutbaWaveform({ active, synthetic = true }) {
     let frame = 0
     let width = 0
     let height = 0
-    let stream = null
+    let mediaStream = null
+    let ownsStream = false
     let audioContext = null
     let source = null
     let analyser = null
@@ -115,19 +122,25 @@ export default function KhutbaWaveform({ active, synthetic = true }) {
 
     async function startAudio() {
       try {
-        if (!navigator.mediaDevices?.getUserMedia) return
+        let media = providedStream
+        if (!media) {
+          if (!ownMic || !navigator.mediaDevices?.getUserMedia) return
+          const AudioCtor = window.AudioContext || window.webkitAudioContext
+          if (!AudioCtor) return
+          media = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true },
+          })
+          if (cancelled) {
+            media.getTracks().forEach(track => track.stop())
+            return
+          }
+          ownsStream = true
+        }
         const AudioCtor = window.AudioContext || window.webkitAudioContext
         if (!AudioCtor) return
-        const media = await navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: true, noiseSuppression: true },
-        })
-        if (cancelled) {
-          media.getTracks().forEach(track => track.stop())
-          return
-        }
-        stream = media
+        mediaStream = media
         audioContext = new AudioCtor()
-        source = audioContext.createMediaStreamSource(stream)
+        source = audioContext.createMediaStreamSource(mediaStream)
         analyser = audioContext.createAnalyser()
         analyser.fftSize = 256
         analyser.smoothingTimeConstant = 0.72
@@ -168,11 +181,11 @@ export default function KhutbaWaveform({ active, synthetic = true }) {
       resizeObserver.disconnect()
       themeObserver.disconnect()
       motionQuery?.removeEventListener?.('change', onMotionChange)
-      stream?.getTracks().forEach(track => track.stop())
+      if (ownsStream) mediaStream?.getTracks().forEach(track => track.stop())
       try { source?.disconnect() } catch { /* already disconnected */ }
       if (audioContext && audioContext.state !== 'closed') audioContext.close().catch(() => {})
     }
-  }, [active, synthetic])
+  }, [active, synthetic, providedStream, ownMic])
 
   return <div className="khutba-listen-wave" aria-hidden="true"><canvas ref={canvasRef} /></div>
 }

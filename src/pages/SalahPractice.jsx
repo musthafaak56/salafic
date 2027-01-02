@@ -13,6 +13,7 @@ import {
 import KhutbaWaveform from '../components/KhutbaWaveform'
 import { salahCategories, salahPrayers } from '../data/salahPrayers'
 import { bestRecitation, tokenize } from '../lib/salahMatcher'
+import { useTinyAsr } from '../hooks/useTinyAsr'
 
 const LANGUAGES = {
   ar: { code: 'ar-SA', label: 'Arabic' },
@@ -72,7 +73,8 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
 
   const [confirmed, setConfirmed] = useState(0)
   const [preview, setPreview] = useState(0)
-  const [listening, setListening] = useState(false)
+  const [browserListening, setBrowserListening] = useState(false)
+  const [browserFallback, setBrowserFallback] = useState(false)
   const [complete, setComplete] = useState(false)
   const [alert, setAlert] = useState(false)
   const [status, setStatus] = useState('')
@@ -100,6 +102,23 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
   })
   const panelRef = useRef(null)
   const wordRefs = useRef([])
+
+  const {
+    supported: tinySupported,
+    listening: tinyListening,
+    status: tinyStatus,
+    stream: tinyStream,
+    start: startTiny,
+    stop: stopTiny,
+    restart: restartTiny,
+  } = useTinyAsr({
+    lang: LANGUAGES[lang].code,
+    onTranscript: handleTinyTranscript,
+    onUnavailable: handleTinyUnavailable,
+  })
+  const browserMode = !tinySupported || browserFallback
+  const canListen = browserMode ? Boolean(Recognition) : tinySupported
+  const listening = browserMode ? browserListening : tinyListening
 
   // Stop the microphone and any pending reconnect when leaving this prayer.
   useEffect(() => () => {
@@ -205,6 +224,87 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
     return reached
   }
 
+  function handleTinyTranscript(text) {
+    const rt = runtime.current
+    if (!rt.desired || browserMode) return
+    const trimmed = String(text || '').trim()
+    if (!trimmed) {
+      setPreview(rt.confirmed)
+      clearPending(rt)
+      return
+    }
+    const score = bestRecitation(target, rt.baseline, [trimmed], lang)
+    rt.bestFinalText = score.transcript || ''
+    if (score.transcript) setHeard(tailTranscript(score.transcript))
+    const previewCount = Math.max(rt.confirmed, Math.min(total, score.progress))
+    setPreview(previewCount)
+
+    if (!score.complete && score.error && score.wrongKey) {
+      const issue = `${rt.baseline}:${score.progress}:${score.wrongKey}`
+      if (rt.issueKey === issue) rt.issueCount += 1
+      else { rt.issueKey = issue; rt.issueCount = 1 }
+      if (rt.issueCount >= 2) setAlert(true)
+    } else if (score.heard > 0 && !score.error) {
+      if (rt.issueKey || rt.issueCount) {
+        rt.issueKey = ''
+        rt.issueCount = 0
+      }
+      setAlert(false)
+    }
+
+    if (!score.error && previewCount > rt.confirmed) {
+      rt.pendingPreview = previewCount
+      rt.pendingUnclear = score.unclear ?? []
+      if (!rt.pendingTimer) {
+        const run = rt.run
+        rt.pendingTimer = setTimeout(() => {
+          rt.pendingTimer = null
+          if (!rt.desired || rt.run !== run) return
+          const targetCount = rt.pendingPreview
+          const pendingUnclear = rt.pendingUnclear
+          rt.pendingPreview = 0
+          rt.pendingUnclear = []
+          if (targetCount <= rt.confirmed) return
+          const previous = rt.confirmed
+          if (pendingUnclear.length) addUnclear(pendingUnclear, previous)
+          rt.confirmed = targetCount
+          setConfirmed(targetCount)
+          if (targetCount >= total) {
+            finish()
+            return
+          }
+          rememberAlert(false)
+          setStatus('Listening — continue from your place.')
+        }, STABLE_RESULT_MS)
+      }
+    } else {
+      clearPending(rt)
+    }
+  }
+
+  function handleTinyUnavailable(info) {
+    const rt = runtime.current
+    if (!info.fallback || !Recognition) {
+      rt.desired = false
+      rt.run += 1
+      clearPending(rt)
+      setPreview(rt.confirmed)
+      setAlert(false)
+      return false
+    }
+    setBrowserFallback(true)
+    clearTimeout(rt.timer)
+    rt.timer = null
+    clearPending(rt)
+    rt.desired = true
+    rt.run += 1
+    rt.retries = 0
+    setBrowserListening(true)
+    setStatus('Starting microphone…')
+    launch(rt, rt.run)
+    return true
+  }
+
   function finish() {
     const rt = runtime.current
     rt.desired = false
@@ -221,13 +321,14 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
     setConfirmed(total)
     setPreview(total)
     setComplete(true)
-    setListening(false)
+    setBrowserListening(false)
     setAlert(false)
     const unclearCount = rt.unclear.size
     setStatus(unclearCount
       ? `Prayer complete — review ${unclearCount === 1 ? 'the unclear word' : `${unclearCount} unclear words`}.`
       : 'Prayer complete — well done.')
     try { recognition?.abort() } catch { /* already stopped */ }
+    stopTiny()
   }
 
   function launch(rt, run) {
@@ -439,15 +540,16 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
     clearPending(rt)
     const recognition = rt.recognition
     rt.recognition = null
-    setListening(false)
+    setBrowserListening(false)
     setPreview(rt.confirmed)
     setAlert(false)
     setStatus(message)
     try { recognition?.abort() } catch { /* already stopped */ }
+    stopTiny()
   }
 
   function start() {
-    if (!Recognition) return
+    if (!canListen) return
     const rt = runtime.current
     if (rt.desired) return
     clearTimeout(rt.timer)
@@ -471,9 +573,15 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
     rt.bestFinalText = ''
     setHeard('')
     setAlert(false)
-    setListening(true)
-    setStatus('Starting microphone…')
-    launch(rt, rt.run)
+    if (browserMode) {
+      setBrowserListening(true)
+      setStatus('Starting microphone…')
+      launch(rt, rt.run)
+    } else {
+      setBrowserListening(false)
+      setStatus(rt.confirmed ? 'Listening — continue from your place.' : 'Listening — start reciting.')
+      startTiny()
+    }
   }
 
   function restart() {
@@ -521,8 +629,13 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
       rt.lastError = ''
       rt.bestFinalText = ''
       setHeard('')
-      setStatus('Starting microphone…')
-      launch(rt, rt.run)
+      if (browserMode) {
+        setStatus('Starting microphone…')
+        launch(rt, rt.run)
+      } else {
+        setStatus('Listening — continue from your place.')
+        restartTiny()
+      }
     } else {
       setStatus('')
     }
@@ -542,7 +655,7 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
   }
 
   const canRestart = confirmed > 0 || preview > confirmed || listening || complete || alert || heard !== ''
-  const showManual = Boolean(Recognition) && !complete && (listening || confirmed > 0 || alert)
+  const showManual = canListen && !complete && (listening || confirmed > 0 || alert)
   const progressPercent = total ? Math.round((confirmed / total) * 100) : 0
   const unclearIndices = new Set(unclear)
   const listenLabel = listening ? 'Stop' : complete ? 'Recite again' : confirmed > 0 ? 'Continue' : 'Listen'
@@ -553,13 +666,18 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
       : confirmed > 0
         ? 'Continue listening'
         : 'Start listening'
-  const statusText = !Recognition
-    ? 'Live listening works in Chrome or Edge. You can still read the prayer and hide or show the text.'
-    : status || (complete
-      ? 'Prayer complete — well done.'
+  const fallbackStatus = complete
+    ? 'Prayer complete — well done.'
+    : listening
+      ? confirmed > 0
+        ? 'Listening — continue from your place.'
+        : 'Listening — start reciting.'
       : confirmed > 0
         ? 'Paused — press listen to continue.'
-        : 'Press listen, then begin reciting.')
+        : 'Press listen, then begin reciting.'
+  const statusText = !canListen
+    ? 'Live listening is not supported in this browser. You can still read the prayer and hide or show the text.'
+    : (browserMode ? status : tinyStatus) || status || fallbackStatus
 
   return <div className="salah-page">
     <header className="salah-top">
@@ -606,15 +724,20 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
 
       <section className="salah-stage" aria-label="Live recitation">
         <div className="salah-wave-wrap">
-          <KhutbaWaveform active={listening} synthetic={false} />
+          <KhutbaWaveform
+            active={listening}
+            synthetic={false}
+            stream={browserMode ? null : tinyStream}
+            ownMic={browserMode}
+          />
           <button
             type="button"
             className={listening ? 'salah-listen is-listening' : 'salah-listen'}
             onClick={toggle}
-            disabled={!Recognition}
+            disabled={!canListen}
             aria-label={listenAria}
             aria-pressed={listening}
-            title={Recognition ? undefined : 'Live listening works in Chrome or Edge'}
+            title={canListen ? undefined : 'Live listening is not supported in this browser'}
           >
             {listening
               ? <Stop size={21} weight="fill" aria-hidden="true" />
@@ -626,7 +749,7 @@ function Practice({ prayer, category, lang, hidden, onLanguage, onHidden }) {
           {complete && <CheckCircle size={17} weight="fill" aria-hidden="true" />}
           <span>{statusText}</span>
         </p>
-        {Recognition && <div className="salah-heard-row">
+        {canListen && <div className="salah-heard-row">
           <p className="salah-heard">
             <span className="salah-heard-label">Heard</span>
             <span

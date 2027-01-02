@@ -100,6 +100,26 @@
 .khutba-empty a { display: inline-block; padding-block: .75rem; color: var(--t-primary); text-decoration: underline; text-underline-offset: .2em; }
 .khutba-archive a:focus-visible { outline: 2px solid var(--t-primary); outline-offset: 3px; }
 .khutba-edition .platform-button:hover { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 760px) {
+  .khutba-archive { grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 1.5rem; padding-block: 1.25rem; }
+  .khutba-recent-grid { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .khutba-recent-card { padding: 1rem 1.1rem; }
+  .khutba-recent-card h3 { font-size: 1.05rem; }
+  .khutba-recent-card p { margin: .3rem 0 .75rem; font-size: .9rem; line-height: 1.7; overflow-wrap: anywhere; }
+  .khutba-recent-open { align-items: center; min-height: 40px; }
+  .khutba-months h2 { margin-bottom: .5rem; }
+  .khutba-months div { display: flex; gap: .5rem; margin-inline: -20px; padding: .1rem 20px .35rem; overflow-x: auto; scrollbar-width: none; }
+  .khutba-months div::-webkit-scrollbar { display: none; }
+  .khutba-months a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 40px; padding: .5rem .85rem; border: 1px solid var(--t-line); border-radius: 999px; font-size: .875rem; white-space: nowrap; }
+  .khutba-month-heading { margin-bottom: .5rem; font-size: 1.25rem; }
+  .khutba-edition { grid-template-columns: minmax(0, 1fr); gap: .4rem; padding-block: 1.25rem; }
+  .khutba-edition time { text-align: start; font-size: 1.25rem; }
+  .khutba-edition time > span[aria-hidden] { display: inline-flex; align-items: baseline; gap: .45rem; }
+  .khutba-edition time small { margin-top: 0; font-size: .8125rem; }
+  .khutba-edition h3 { font-size: clamp(1.3rem, 5.8vw, 1.7rem); overflow-wrap: anywhere; }
+  .khutba-edition p { max-width: 100%; margin: .35rem 0 1rem; font-size: 1.05rem; line-height: 1.8; overflow-wrap: anywhere; }
+  .khutba-edition .platform-button { width: 100%; min-height: 44px; white-space: normal; }
+}
 .platform-page:has(.khutba-reader) { padding-top: 40px; }
 .platform-page:has(.khutba-reader) .platform-heading { margin-bottom: 28px; }
 .platform-page:has(.khutba-reader) .platform-heading h1 { font-size: clamp(28px, 3.5vw, 44px); }
@@ -185,6 +205,11 @@
 .khutba-listen-toggle.is-listening::after { content: ""; position: absolute; inset: -1px; border: 1px solid var(--t-primary); border-radius: 50%; animation: khutba-listen-pulse 1.8s ease-out infinite; pointer-events: none; }
 @keyframes khutba-listen-pulse { from { opacity: .5; transform: scale(1); } to { opacity: 0; transform: scale(1.38); } }
 .khutba-listen-status { max-width: 60ch; min-height: 1.4em; margin: 0; color: var(--t-ink-secondary); font-size: 13px; font-weight: 600; line-height: 1.5; text-align: center; }
+.khutba-listen-heard-row { display: flex; align-items: baseline; justify-content: center; gap: 8px; width: min(100%, 680px); min-height: 1.5em; font-size: 12.5px; line-height: 1.4; }
+.khutba-listen-heard-label { flex-shrink: 0; color: var(--t-ink-secondary); font-size: 10px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+.khutba-listen-heard-text { min-width: 0; max-width: min(58vw, 520px); overflow: hidden; color: var(--t-ink); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.khutba-listen-heard-text:lang(ar) { font-family: "Noto Kufi Arabic", "Noto Naskh Arabic", sans-serif; }
+.khutba-listen-heard-text.is-empty { color: var(--t-ink-secondary); font-weight: 500; }
 .khutba-listen-footer { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; padding-top: 2px; }
 .khutba-listen-step { display: inline-flex; align-items: center; gap: 5px; width: fit-content; min-height: 44px; padding: 8px 12px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--t-ink-secondary); font-size: 13px; font-weight: 600; cursor: pointer; }
 .khutba-listen-step:first-child { justify-self: start; margin-inline-start: -8px; }
@@ -223,6 +248,7 @@
   .khutba-listen-en-text { font-size: 1rem; line-height: 1.65; }
   .khutba-listen-wave-wrap { height: 108px; }
   .khutba-listen-toggle { width: 64px; height: 64px; }
+  .khutba-listen-heard-text { max-width: calc(100vw - 110px); }
   .khutba-listen-step { padding: 8px; font-size: 12px; }
   .khutba-listen-step-long { display: none; }
   .khutba-listen-step-short { display: inline; }

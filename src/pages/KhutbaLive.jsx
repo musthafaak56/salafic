@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, CaretLeft, CaretRight, GearSix, Play, Stop } from '@phosphor-icons/react'
 import KhutbaRecentNav from '../components/KhutbaRecentNav'
 import KhutbaWaveform from '../components/KhutbaWaveform'
 import { editions, flattenSentences, fullDate } from '../lib/khutbaCatalog'
 import { bestMatch, followSentence } from '../lib/khutba'
+import { tailWords } from '../lib/tinyasr'
+import { useTinyAsr } from '../hooks/useTinyAsr'
 
 const LANGUAGES = [
   { value: 'ar-SA', label: 'Standard Arabic (ar-SA)' },
@@ -23,11 +25,6 @@ function savedLanguage() {
   }
 }
 
-function tailWords(text, max) {
-  const parts = text.trim().split(/\s+/).filter(Boolean)
-  return parts.length > max ? parts.slice(-max).join(' ') : parts.join(' ')
-}
-
 export default function KhutbaLive() {
   const { date } = useParams()
   const khutba = date ? editions.find(k => k.date === date) : editions[0]
@@ -44,10 +41,16 @@ function LiveExperience({ khutba }) {
     : null
   const sentences = useMemo(() => flattenSentences(khutba), [khutba])
   const [sentenceIndex, setSentenceIndex] = useState(0)
-  const [listening, setListening] = useState(false)
-  const [status, setStatus] = useState('')
   const [lang, setLang] = useState(savedLanguage)
-  const runtime = useRef({
+  const [followStatus, setFollowStatus] = useState('')
+  const [browserFallback, setBrowserFallback] = useState(false)
+  const [browserListening, setBrowserListening] = useState(false)
+  const [browserStatus, setBrowserStatus] = useState('')
+  const [browserHeard, setBrowserHeard] = useState('')
+  const indexRef = useRef(0)
+  const langRef = useRef(lang)
+  langRef.current = lang
+  const browser = useRef({
     run: 0,
     desired: false,
     recognition: null,
@@ -57,8 +60,43 @@ function LiveExperience({ khutba }) {
     retries: 0,
     startedAt: 0,
     lang: savedLanguage(),
-    index: 0,
   })
+
+  const handleTranscript = useCallback((text) => {
+    const trimmed = text.trim()
+    const match = bestMatch(trimmed ? [trimmed] : [], sentences)
+    const current = indexRef.current
+    const next = followSentence(match, current)
+    if (next !== current) {
+      indexRef.current = next
+      setSentenceIndex(next)
+    }
+    if (match.index >= 0) setFollowStatus('Following the khutba.')
+    else if (trimmed) setFollowStatus('Hearing Arabic — looking for the sentence…')
+    else setFollowStatus('Listening — waiting for Arabic speech…')
+  }, [sentences])
+
+  const {
+    supported,
+    listening: tinyListening,
+    status: tinyStatus,
+    heard: tinyHeard,
+    stream: tinyStream,
+    start,
+    stop,
+    restart,
+  } = useTinyAsr({ lang, onTranscript: handleTranscript, onUnavailable: handleTinyUnavailable })
+
+  const browserMode = !supported || browserFallback
+  const canListen = browserMode ? Boolean(Recognition) : supported
+  const listening = browserMode ? browserListening : tinyListening
+  const heard = browserMode ? browserHeard : tinyHeard
+  const engineStatus = browserMode ? browserStatus : tinyStatus
+  const statusText = !canListen
+    ? 'Live listening needs a browser with microphone and speech recognition support. You can still step through sentences below.'
+    : browserMode
+      ? engineStatus || (browserListening ? 'Listening — waiting for Arabic speech…' : '')
+      : engineStatus || (tinyListening ? followStatus || 'Listening — waiting for Arabic speech…' : '')
 
   const sentence = sentences[sentenceIndex] ?? sentences[0]
   const total = sentences.length
@@ -68,11 +106,11 @@ function LiveExperience({ khutba }) {
   }, [])
 
   useEffect(() => {
-    runtime.current.lang = lang
+    browser.current.lang = lang
   }, [lang])
 
   useEffect(() => () => {
-    const rt = runtime.current
+    const rt = browser.current
     rt.desired = false
     rt.run += 1
     clearTimeout(rt.timer)
@@ -106,7 +144,7 @@ function LiveExperience({ khutba }) {
     }
   }, [listening])
 
-  function launch(rt, run) {
+  function launchBrowser(rt, run) {
     if (!rt.desired || rt.run !== run || !Recognition) return
     const recognition = new Recognition()
     rt.recognition = recognition
@@ -118,7 +156,7 @@ function LiveExperience({ khutba }) {
     recognition.onstart = () => {
       if (rt.recognition !== recognition || rt.run !== run) return
       rt.startedAt = Date.now()
-      setStatus(rt.finalText ? 'Following the khutba.' : 'Listening — waiting for Arabic speech…')
+      setBrowserStatus(rt.finalText ? 'Following the khutba.' : 'Listening — waiting for Arabic speech…')
     }
     recognition.onresult = (event) => {
       if (rt.recognition !== recognition || rt.run !== run) return
@@ -164,13 +202,15 @@ function LiveExperience({ khutba }) {
         const chosen = lastFinal && match.index >= 0 && match.transcript ? match.transcript : committed
         rt.finalText = tailWords(chosen, MAX_BUFFER_WORDS)
       }
-      const next = followSentence(match, rt.index)
-      if (next !== rt.index) {
-        rt.index = next
+      const current = indexRef.current
+      const next = followSentence(match, current)
+      if (next !== current) {
+        indexRef.current = next
         setSentenceIndex(next)
       }
       const spoken = tailWords(candidates[0] ?? '', 16)
-      setStatus(match.index >= 0
+      setBrowserHeard(tailWords(candidates[0] ?? '', 4))
+      setBrowserStatus(match.index >= 0
         ? 'Following the khutba.'
         : spoken
           ? 'Hearing Arabic — looking for the sentence…'
@@ -180,13 +220,13 @@ function LiveExperience({ khutba }) {
       if (rt.recognition !== recognition || rt.run !== run) return
       const error = event.error
       if (error === 'not-allowed' || error === 'service-not-allowed') {
-        stop('Microphone access was denied. Allow access or use Previous and Next to browse sentences.')
+        stopBrowser('Microphone access was denied. Allow access or use Previous and Next to browse sentences.')
       } else if (error === 'audio-capture') {
-        stop('No microphone was found. Check the microphone or use Previous and Next to browse sentences.')
+        stopBrowser('No microphone was found. Check the microphone or use Previous and Next to browse sentences.')
       } else if (error === 'language-not-supported') {
-        stop('This browser does not support the selected language. Choose another recognition language or use Chrome or Edge.')
+        stopBrowser('This browser does not support the selected language. Choose another recognition language or use Chrome or Edge.')
       } else if (error === 'network') {
-        setStatus('Speech service unreachable — retrying…')
+        setBrowserStatus('Speech service unreachable — retrying…')
       }
       // no-speech, aborted, and network failures end the session; onend reconnects.
     }
@@ -197,10 +237,10 @@ function LiveExperience({ khutba }) {
       if (rt.retries > 0 && Date.now() - rt.startedAt > 5000) rt.retries = 0
       rt.retries += 1
       const delay = Math.min(4000, 300 * 2 ** Math.min(rt.retries - 1, 4))
-      setStatus('Reconnecting microphone…')
+      setBrowserStatus('Reconnecting microphone…')
       rt.timer = setTimeout(() => {
         rt.timer = null
-        if (rt.desired && rt.run === run) launch(rt, run)
+        if (rt.desired && rt.run === run) launchBrowser(rt, run)
       }, delay)
     }
     try {
@@ -210,19 +250,19 @@ function LiveExperience({ khutba }) {
       if (!rt.desired || rt.run !== run) return
       rt.retries += 1
       if (rt.retries > 6) {
-        stop('Speech recognition could not start. Use Previous and Next to browse sentences.')
+        stopBrowser('Speech recognition could not start. Use Previous and Next to browse sentences.')
         return
       }
-      setStatus('Reconnecting microphone…')
+      setBrowserStatus('Reconnecting microphone…')
       rt.timer = setTimeout(() => {
         rt.timer = null
-        if (rt.desired && rt.run === run) launch(rt, run)
+        if (rt.desired && rt.run === run) launchBrowser(rt, run)
       }, 500 * rt.retries)
     }
   }
 
-  function stop(message = '') {
-    const rt = runtime.current
+  function stopBrowser(message = '') {
+    const rt = browser.current
     rt.desired = false
     rt.run += 1
     rt.finalText = ''
@@ -232,14 +272,14 @@ function LiveExperience({ khutba }) {
     rt.timer = null
     const recognition = rt.recognition
     rt.recognition = null
-    setListening(false)
-    setStatus(message)
+    setBrowserListening(false)
+    setBrowserStatus(message)
     try { recognition?.abort() } catch { /* already stopped */ }
   }
 
-  function start() {
+  function startBrowser() {
     if (!Recognition) return
-    const rt = runtime.current
+    const rt = browser.current
     if (rt.desired) return
     clearTimeout(rt.timer)
     rt.timer = null
@@ -248,15 +288,15 @@ function LiveExperience({ khutba }) {
     rt.finalText = ''
     rt.sessionFinals = 0
     rt.retries = 0
-    rt.lang = lang
-    rt.index = sentenceIndex
-    setListening(true)
-    setStatus('Starting microphone…')
-    launch(rt, rt.run)
+    rt.lang = langRef.current
+    setBrowserListening(true)
+    setBrowserHeard('')
+    setBrowserStatus('Starting microphone…')
+    launchBrowser(rt, rt.run)
   }
 
-  function restart(message) {
-    const rt = runtime.current
+  function restartBrowser(message) {
+    const rt = browser.current
     rt.finalText = ''
     rt.sessionFinals = 0
     rt.retries = 0
@@ -265,34 +305,64 @@ function LiveExperience({ khutba }) {
     clearTimeout(rt.timer)
     rt.timer = null
     try { recognition?.abort() } catch { /* already stopped */ }
-    if (message !== undefined) setStatus(message)
+    if (message !== undefined) setBrowserStatus(message)
     const run = rt.run
     rt.timer = setTimeout(() => {
       rt.timer = null
-      if (rt.desired && rt.run === run) launch(rt, run)
+      if (rt.desired && rt.run === run) launchBrowser(rt, run)
     }, 150)
   }
 
+  function handleTinyUnavailable(info) {
+    if (!info.fallback || !Recognition) return false
+    setBrowserFallback(true)
+    startBrowser()
+    return true
+  }
+
   function changeLanguage(value) {
+    langRef.current = value
     setLang(value)
     try { localStorage.setItem(LANGUAGE_KEY, value) } catch { /* storage unavailable */ }
-    const rt = runtime.current
-    rt.lang = value
-    if (!rt.desired) return
-    restart('Switching recognition language…')
+    if (!listening) return
+    if (browserMode) {
+      browser.current.lang = value
+      restartBrowser('Switching recognition language…')
+    } else {
+      setFollowStatus('Listening — waiting for Arabic speech…')
+      restart(value)
+    }
   }
 
   function navigate(next) {
     if (next < 0 || next >= total) return
-    const rt = runtime.current
-    rt.index = next
+    indexRef.current = next
     setSentenceIndex(next)
-    if (rt.desired) restart()
+    if (!listening) return
+    if (browserMode) {
+      restartBrowser()
+    } else {
+      setFollowStatus('Listening — waiting for Arabic speech…')
+      restart()
+    }
   }
 
   function toggle() {
-    if (listening) stop('')
-    else start()
+    if (listening) {
+      if (browserMode) stopBrowser()
+      else {
+        stop()
+        setFollowStatus('')
+      }
+      return
+    }
+    indexRef.current = sentenceIndex
+    if (browserMode) {
+      startBrowser()
+      return
+    }
+    setFollowStatus('Listening — waiting for Arabic speech…')
+    start()
   }
 
   const partLabel = sentence.part === 1 ? 'First khutbah' : 'Second khutbah'
@@ -317,7 +387,9 @@ function LiveExperience({ khutba }) {
                 {LANGUAGES.map(language => <option key={language.value} value={language.value}>{language.label}</option>)}
               </select>
             </label>
-            <p>Audio is processed by your browser’s speech service and is never saved here.</p>
+            <p>{browserMode
+              ? 'Audio is processed by your browser’s speech service and is never saved here.'
+              : 'Audio is processed on this device by tinyasr and is never uploaded or saved here. The first listen downloads a ~31 MB Arabic speech model.'}</p>
           </div>
         </details>
       </div>
@@ -330,24 +402,37 @@ function LiveExperience({ khutba }) {
 
       <section className="khutba-listen-stage" aria-label="Live listening">
         <div className="khutba-listen-wave-wrap">
-          <KhutbaWaveform active={listening} />
+          <KhutbaWaveform
+            active={listening}
+            synthetic={false}
+            stream={browserMode ? null : tinyStream}
+            ownMic={browserMode}
+          />
           <button
             type="button"
             className={listening ? 'khutba-listen-toggle is-listening' : 'khutba-listen-toggle'}
             onClick={toggle}
-            disabled={!Recognition}
+            disabled={!canListen}
             aria-label={listening ? 'Stop listening' : 'Start listening'}
             aria-pressed={listening}
-            title={Recognition ? (listening ? 'Stop listening' : 'Start listening') : undefined}
+            title={canListen ? (listening ? 'Stop listening' : 'Start listening') : 'Live listening is not supported in this browser'}
           >
             {listening
               ? <Stop size={26} weight="fill" aria-hidden="true" />
               : <Play size={28} weight="fill" aria-hidden="true" />}
           </button>
         </div>
-        {!Recognition
-          ? <p className="khutba-listen-status" role="status">Live listening works in Chrome or Edge. You can still step through sentences below.</p>
-          : status && <p className="khutba-listen-status" role="status" aria-live="polite">{status}</p>}
+        {statusText && <p className="khutba-listen-status" role="status" aria-live="polite">{statusText}</p>}
+        {canListen && <div className="khutba-listen-heard-row">
+          <span className="khutba-listen-heard-label">Heard</span>
+          <span
+            className={heard ? 'khutba-listen-heard-text' : 'khutba-listen-heard-text is-empty'}
+            lang={heard ? 'ar' : 'en'}
+            dir={heard ? 'rtl' : 'ltr'}
+          >
+            {heard || (listening ? 'Waiting for speech…' : 'Press listen to see the last 4 words.')}
+          </span>
+        </div>}
       </section>
 
       <section className="khutba-listen-sentence khutba-listen-en" aria-label="English translation of the current sentence" key={`en-${sentenceIndex}`}>
